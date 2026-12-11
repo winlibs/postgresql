@@ -1,0 +1,1485 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>E.1. Release 16.16</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="release.html" title="Appendix E. Release Notes" /><link rel="next" href="release-16-15.html" title="E.2. Release 16.15" /></head><body id="docContent" class="container-fluid col-10"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="5" align="center">E.1. Release 16.16</th></tr><tr><td width="10%" align="left"><a accesskey="p" href="release.html" title="Appendix E. Release Notes">Prev</a> </td><td width="10%" align="left"><a accesskey="u" href="release.html" title="Appendix E. Release Notes">Up</a></td><th width="60%" align="center">Appendix E. Release Notes</th><td width="10%" align="right"><a accesskey="h" href="index.html" title="PostgreSQL 16.16 Documentation">Home</a></td><td width="10%" align="right"> <a accesskey="n" href="release-16-15.html" title="E.2. Release 16.15">Next</a></td></tr></table><hr /></div><div class="sect1" id="RELEASE-16-16"><div class="titlepage"><div><div><h2 class="title" style="clear: both">E.1. Release 16.16 <a href="#RELEASE-16-16" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="release-16-16.html#RELEASE-16-16-MIGRATION">E.1.1. Migration to Version 16.16</a></span></dt><dt><span class="sect2"><a href="release-16-16.html#RELEASE-16-16-CHANGES">E.1.2. Changes</a></span></dt></dl></div><p><strong>Release date: </strong>2026-11-12</p><p>
+   This release contains a variety of fixes from 16.15.
+   For information about new features in major release 16, see
+   <a class="xref" href="release-16.html" title="E.17. Release 16">Section E.17</a>.
+  </p><div class="sect2" id="RELEASE-16-16-MIGRATION"><div class="titlepage"><div><div><h3 class="title">E.1.1. Migration to Version 16.16 <a href="#RELEASE-16-16-MIGRATION" class="id_link">#</a></h3></div></div></div><p>
+    A dump/restore is not required for those running 16.X.
+   </p><p>
+    However, several different bugs have been discovered that could result
+    in index corruption.  Examine the changelog entries below that
+    mention <code class="command">REINDEX</code>, and reindex any indexes you have
+    that might be affected.
+   </p><p>
+    Also, if you are upgrading from a version earlier than 16.15,
+    see <a class="xref" href="release-16-15.html" title="E.2. Release 16.15">Section E.2</a>.
+   </p></div><div class="sect2" id="RELEASE-16-16-CHANGES"><div class="titlepage"><div><div><h3 class="title">E.1.2. Changes <a href="#RELEASE-16-16-CHANGES" class="id_link">#</a></h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
+      Add defenses against problems caused by altering composite types
+      concurrently with operations on data of those types (Heikki
+      Linnakangas, Andres Freund, Nathan Bossart, Nikhil Sontakke)
+      <a class="ulink" href="https://postgr.es/c/c67a4a24b" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/9528f2f31" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/1d1650e52" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/148fc8249" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/e5c581cd4" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/b219eed24" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/7fe0b6c8e" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/62761302b" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/4a090c2a7" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/74681445e" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/5024810ad" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/cf3fcd765" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/1c0c88109" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/3429a10d4" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/ecdfe0307" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/2ce625266" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/726ef27b8" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/dd0278aa3" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/0dcf804f2" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/cfe611199" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/eb64484eb" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/7f8be5d19" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/813d92afc" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/0c8ffa1ad" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/788915adf" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/0453c5539" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/5968dfa67" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/8d0db2258" target="_top">§</a>
+     </p><p>
+      Operations such as <code class="command">ALTER TABLE ... ALTER COLUMN
+      TYPE</code> are hazardous because tuples of the older row layout
+      may still exist in the system.  While we have long had some checks
+      to defend against that, they were never really complete, and they
+      entirely failed to detect cases where composite types were changed
+      concurrently with queries using them.  This voluminous set of
+      patches attempts to improve that.
+     </p><p>
+      Introduce versioning logic to permit detection of composite datums
+      that don't match the tuple descriptor we wish to interpret them
+      with.  For full protection, this change requires rebuilding
+      C-language extensions, and there are some extensions that will
+      require source-code changes.  If necessary, the
+      new <code class="varname">composite_type_mismatch</code> server parameter can
+      be used to disable these checks, but doing so carries security
+      risks.
+     </p><p>
+      Add locking to prevent cases such as <code class="literal">ALTER TYPE</code>
+      on a composite type used in a <code class="literal">CREATE TABLE</code> that
+      hasn't committed yet.
+     </p><p>
+      Tighten the rules about whether <code class="literal">ALTER COLUMN TYPE</code>
+      is allowed when dependencies exist on the composite type.  For
+      example, it's no longer allowed when a function's default
+      expression or new-style SQL function body depends on the type.
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      Andrew Gierth, Alexander Lakhin, Francesco Verardi, Hcamael,
+      Tomer Fichman, OpenAI Security Research Team, Peter Geoghegan,
+      Mehmet Ince, Bryan Green, Sumedh Pathak,
+      Sergey Shinderuk, Yuxiao Guo, Nikhil Sontakke, Daniel Bakker,
+      the Anthropic OSS program, Claude and Ada Logics
+      for reporting this problem.
+      (CVE-2026-6460)
+     </p></li><li class="listitem"><p>
+      Cope with concurrent rowtype changes
+      in <code class="function">ExecEvalFieldStore[De]Form()</code> (Tomas Vondra,
+      Heikki Linnakangas)
+      <a class="ulink" href="https://postgr.es/c/71c8a6ac4" target="_top">§</a>
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      OpenAI Codex Security, Bronson Yen, Mehmet Ince,
+      Claude and Ada Logics
+      for reporting this problem.
+      (CVE-2026-116306)
+     </p></li><li class="listitem"><p>
+      Enforce view row visibility in <code class="literal">INSERT ... ON
+      CONFLICT</code> (Peter Geoghegan, Zsolt Parragi)
+      <a class="ulink" href="https://postgr.es/c/629f54970" target="_top">§</a>
+     </p><p>
+      When applied to a view, <code class="literal">INSERT ... ON CONFLICT DO
+      UPDATE</code> could update rows that should be hidden by the
+      view's <code class="literal">WHERE</code> clause.  Although it was documented,
+      this behavior is surely unexpected, and it gives rise to security
+      problems: a user can update rows he should have no privilege to
+      reach.  Updating is incorrect, but inserting is impossible too (it
+      would fail due to the unique arbiter index), so throw an error
+      instead when the case arises.  <code class="literal">INSERT ... ON CONFLICT DO
+      SELECT</code> could show such rows as well, but no longer does.
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      Qing Xu, Carl Andersen, Zsolt Parragi, the Anthropic OSS program,
+      Shihao Zhong, and Josef Šimánek
+      for reporting this problem.
+      (CVE-2026-16237)
+     </p></li><li class="listitem"><p>
+      Align <code class="literal">REASSIGN OWNED</code>'s caller-privilege checks
+      with <code class="literal">ALTER ... OWNER TO</code>'s checks (Zsolt Parragi)
+      <a class="ulink" href="https://postgr.es/c/dbc8a36d7" target="_top">§</a>
+     </p><p>
+      Since v16, giving an object to another role requires the ability
+      to <code class="literal">SET ROLE</code> to that role.  However, a role
+      granted <code class="literal">INHERIT TRUE, SET FALSE</code> could bypass that
+      via <code class="literal">REASSIGN OWNED</code>.  A role
+      granted <code class="literal">INHERIT FALSE, SET TRUE</code> saw the inverse
+      problem: <code class="literal">REASSIGN OWNED</code> failed
+      while <code class="literal">ALTER OWNER</code> succeeded.
+      Make <code class="literal">REASSIGN</code> follow the <code class="literal">ALTER
+      OWNER</code> rules.
+     </p><p>
+      <code class="literal">REASSIGN OWNED</code> also bypassed
+      the <code class="literal">CREATEDB</code> privilege check in <code class="literal">ALTER
+      DATABASE OWNER</code>.
+     </p><p>
+      In v15 and v14, <code class="literal">REASSIGN OWNED</code>'s privilege check
+      is stricter than the membership checks in <code class="literal">ALTER
+      OWNER</code>.  Leave that alone, but still fix the
+      missing <code class="literal">CREATEDB</code> check.
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      Zsolt Parragi
+      for reporting this problem.
+      (CVE-2026-120146)
+     </p></li><li class="listitem"><p>
+      Disallow closing a portal that is still being set up
+      (Michael Paquier)
+      <a class="ulink" href="https://postgr.es/c/38783780f" target="_top">§</a>
+     </p><p>
+      This change forestalls various use-after-free issues.
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      Tomas Vondra
+      for reporting this problem.
+      (CVE-2026-116332)
+     </p></li><li class="listitem"><p>
+      Forcibly close portals associated with transition tables at the end
+      of the trigger function (Jeff Davis)
+      <a class="ulink" href="https://postgr.es/c/5b2bd1dc1" target="_top">§</a>
+     </p><p>
+      This change avoids use-after-free hazards.
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      Peter Geoghegan
+      for reporting this problem.
+      (CVE-2026-120143)
+     </p></li><li class="listitem"><p>
+      Fix race condition leading to use-after-free in shared tupledesc
+      management (Robert Haas)
+      <a class="ulink" href="https://postgr.es/c/ba00c3576" target="_top">§</a>
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      Peter Geoghegan
+      for reporting this problem.
+      (CVE-2026-116304)
+     </p></li><li class="listitem"><p>
+      Fix use-after-free in <code class="function">pg_show_all_settings()</code>
+      (Masahiko Sawada)
+      <a class="ulink" href="https://postgr.es/c/15b78dc39" target="_top">§</a>
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      Claude and Ada Logics
+      for reporting this problem.
+      (CVE-2026-120152)
+     </p></li><li class="listitem"><p>
+      Fix use-after-free in expanded-record domain constraint checking
+      (Tom Lane)
+      <a class="ulink" href="https://postgr.es/c/4614c78a8" target="_top">§</a>
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      Claude and Ada Logics
+      for reporting this problem.
+      (CVE-2026-120150)
+     </p></li><li class="listitem"><p>
+      Prevent memory corruption after a large allocation in
+      a <span class="quote">“<span class="quote">generation</span>”</span> memory context is freed
+      (Heikki Linnakangas)
+      <a class="ulink" href="https://postgr.es/c/735b0dc1a" target="_top">§</a>
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      Jayden Sarveshkumar
+      for reporting this problem.
+      (CVE-2026-116328)
+     </p></li><li class="listitem"><p>
+      Fix buffer overrun in <code class="function">tsvector_delete()</code>
+      (Anthropic OSS program)
+      <a class="ulink" href="https://postgr.es/c/834255ca8" target="_top">§</a>
+     </p><p>
+      With crafted input, <code class="function">tsvector_delete()</code> could be
+      induced to write more bytes than it had allocated for its result.
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      the Anthropic OSS program
+      for reporting this problem.
+      (CVE-2026-116315)
+     </p></li><li class="listitem"><p>
+      Fix buffer overrun in <code class="function">ts_rank_cd()</code>
+      (Anthropic OSS program)
+      <a class="ulink" href="https://postgr.es/c/2d7573b00" target="_top">§</a>
+     </p><p>
+      With crafted input, <code class="function">ts_rank_cd()</code> could be
+      induced to write more bytes than it had allocated for its result.
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      the Anthropic OSS program
+      for reporting this problem.
+      (CVE-2026-116317)
+     </p></li><li class="listitem"><p>
+      Prevent construction of invalid <code class="type">name</code> values via
+      element assignment (Tom Lane)
+      <a class="ulink" href="https://postgr.es/c/c673c0a61" target="_top">§</a>
+     </p><p>
+      <code class="function">array_set_element()</code> could be abused to make the
+      last byte of a <code class="type">name</code>-type value nonzero.  Subsequent
+      uses of the value would then read past the end, resulting in crashes
+      or disclosure of server memory.  While at it, disallow construction
+      of invalidly-encoded strings through this mechanism.
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      the Anthropic OSS program
+      for reporting this problem.
+      (CVE-2026-116321)
+     </p></li><li class="listitem"><p>
+      Treat application of a leaky function to
+      a <code class="literal">CaseTestExpr</code> or
+      internal <code class="literal">Param</code> node as leaky (Tom Lane)
+      <a class="ulink" href="https://postgr.es/c/fad845598" target="_top">§</a>
+     </p><p>
+      A <code class="literal">CaseTestExpr</code> or
+      internal <code class="literal">Param</code> represents the value of an
+      expression somewhere else in the query.  If that expression contains
+      a <code class="literal">Var</code> then there is potential for information
+      leakage.  Therefore, reject such cases when deciding whether an
+      expression is leak-proof.
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      Only see myself
+      for reporting this problem.
+      (CVE-2026-116327)
+     </p></li><li class="listitem"><p>
+      Don't generate an index-based plan for an aggregate whose input and
+      output types don't match (Tom Lane)
+      <a class="ulink" href="https://postgr.es/c/63b204d9f" target="_top">§</a>
+     </p><p>
+      Previously, we'd blindly do this if the aggregate has
+      a <code class="literal">SORTOP</code> option attached.  The index-based plan
+      will return the aggregate's input column, leading to type
+      violations and potentially to arbitrary code execution if its
+      declared output type is different.  In the
+      master branch, disallow such aggregate declarations.  In released
+      branches, add a plan-time check to not generate such plans if the
+      types don't match.
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      Zheng Yu, Claude and Ada Logics
+      for reporting this problem.
+      (CVE-2026-116331)
+     </p></li><li class="listitem"><p>
+      Avoid inserting the wrong tuple into a trigger transition table in
+      a <code class="command">MERGE</code> that does an <code class="command">INSERT</code>
+      followed by an <code class="command">UPDATE</code> (Heikki Linnakangas,
+      Jacek Bylina, Jacob Robertson, Nigel Gott)
+      <a class="ulink" href="https://postgr.es/c/e48446c3e" target="_top">§</a>
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      Jacek Bylina, Timothy Ball, Claude and Ada Logics
+      for reporting this problem.
+      (CVE-2026-116312)
+     </p></li><li class="listitem"><p>
+      Check that commutator and negator operator pairs return the same
+      data type (Tom Lane)
+      <a class="ulink" href="https://postgr.es/c/85420b358" target="_top">§</a>
+     </p><p>
+      Previously, substitution of a commutator or negator operator could
+      lead to a type violation.  This patch also cleans up some cases
+      where one operator had a commutator/negator link to another, but the
+      second operator didn't link back to the first.
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      Claude and Ada Logics
+      for reporting this problem.
+      (CVE-2026-116335)
+     </p></li><li class="listitem"><p>
+      Prevent functions in index predicates and expressions from
+      breaking <code class="command">REINDEX CONCURRENTLY</code> by manipulating the
+      indexes (Michael Paquier)
+      <a class="ulink" href="https://postgr.es/c/2362bc619" target="_top">§</a>
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      Florent Saudel
+      for reporting this problem.
+      (CVE-2026-116336)
+     </p></li><li class="listitem"><p>
+      Prevent corrupting a newly-installed extension by renaming its
+      target schema during <code class="command">CREATE EXTENSION</code> or by
+      installing it into a temporary schema (Noah Misch)
+      <a class="ulink" href="https://postgr.es/c/1dc59af89" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/60341198b" target="_top">§</a>
+     </p><p>
+      With some ingenuity, an attacker could substitute objects of his
+      creation for objects in the extension.
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      Noah Misch
+      for reporting this problem.
+      (CVE-2026-6467)
+     </p></li><li class="listitem"><p>
+      Reject more unsafe names in extension script substitutions
+      (Nathan Bossart)
+      <a class="ulink" href="https://postgr.es/c/b0e85b99b" target="_top">§</a>
+     </p><p>
+      We already rejected schema and owner names containing
+      quotes, backslashes, and dollar signs, but names containing
+      newlines, carriage returns, comment delimiters, or the substitution
+      tokens themselves can still achieve SQL injection.  Reject all those
+      cases too.
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      the Anthropic OSS program, Sven Klemm, and Aaron Chen
+      for reporting this problem.
+      (CVE-2026-120153)
+     </p></li><li class="listitem"><p>
+      Check <code class="literal">EXECUTE</code> privilege before calling cast
+      functions within <code class="function">to_json()</code> and other
+      conversion-to-<code class="type">JSON</code> code (Nathan Bossart, Anthropic OSS
+      program)
+      <a class="ulink" href="https://postgr.es/c/ab7594cd1" target="_top">§</a>
+     </p><p>
+      Typically such functions would have
+      public <code class="literal">EXECUTE</code> privilege anyway, but this puts
+      the behavior on par with normal execution of casts.
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      Filip Janus and the Anthropic OSS program
+      for reporting this problem.
+      (CVE-2026-116303)
+     </p></li><li class="listitem"><p>
+      Check <code class="literal">EXECUTE</code> privilege before calling cast
+      functions within foreign key enforcement checks (Nathan Bossart)
+      <a class="ulink" href="https://postgr.es/c/3409adfbe" target="_top">§</a>
+     </p><p>
+      Typically such functions would have
+      public <code class="literal">EXECUTE</code> privilege anyway, but this puts
+      the behavior on par with normal execution of casts.
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      Noah Misch
+      for reporting this problem.
+      (CVE-2026-116303)
+     </p></li><li class="listitem"><p>
+      Prevent <code class="command">DROP OWNED BY</code> from changing row-level
+      security policies on tables that the current user does not own
+      (Zsolt Parragi, Anthropic OSS program)
+      <a class="ulink" href="https://postgr.es/c/d90159929" target="_top">§</a>
+     </p><p>
+      Previously, an unprivileged role could remove itself from
+      restrictive policies on tables it does not own.  Instead issue a
+      warning, as is already done for privileges that the current user
+      cannot revoke.
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      Zsolt Parragi and the Anthropic OSS program
+      for reporting this problem.
+      (CVE-2026-116311)
+     </p></li><li class="listitem"><p>
+      Disallow security-restricted operations from creating types in
+      temporary schemas (Anthropic OSS program, Nathan Bossart)
+      <a class="ulink" href="https://postgr.es/c/0ed462c1f" target="_top">§</a>
+     </p><p>
+      We already disallowed creating temporary tables in this context, but
+      a type also presents a hazard of shadowing permanent objects and
+      thus allowing privilege escalation.
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      the Anthropic OSS program
+      for reporting this problem.
+      (CVE-2026-116316)
+     </p></li><li class="listitem"><p>
+      Avoid out-of-bounds accesses in FDW batch inserts (Nathan Bossart)
+      <a class="ulink" href="https://postgr.es/c/b7c0062c1" target="_top">§</a>
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      Sumedh Pathak and Sven Klemm
+      for reporting this problem.
+      (CVE-2026-120149)
+     </p></li><li class="listitem"><p>
+      Refuse to create extended statistics on expressions of transient
+      types (Masahiko Sawada)
+      <a class="ulink" href="https://postgr.es/c/30f67bdac" target="_top">§</a>
+     </p><p>
+      Disallow <code class="command">CREATE STATISTICS</code> on expressions whose
+      types would not be allowed as table column types, most notably
+      anonymous record types.  This prevents other sessions from
+      misinterpreting the stored values.
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      Mehmet Ince
+      for reporting this problem.
+      (CVE-2026-120148)
+     </p></li><li class="listitem"><p>
+      Reject system catalogs as logical replication targets (Masahiko
+      Sawada)
+      <a class="ulink" href="https://postgr.es/c/71bb0b587" target="_top">§</a>
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      Qian Zhang
+      for reporting this problem.
+      (CVE-2026-120145)
+     </p></li><li class="listitem"><p>
+      Check <code class="literal">ON CONFLICT</code> target row against RLS policies
+      before applying user quals (Peter Geoghegan, Zsolt Parragi)
+      <a class="ulink" href="https://postgr.es/c/9ee0723c0" target="_top">§</a>
+     </p><p>
+      Previously, leaky qual expressions could see rows that RLS policies
+      should forbid them from seeing.
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      Peter Geoghegan, Zsolt Parragi, Only see myself,
+      the Anthropic OSS program, Joao Detomini, Josef Šimánek, and Qing Xu
+      for reporting this problem.
+      (CVE-2026-120154)
+     </p></li><li class="listitem"><p>
+      Validate all connection options in replication subscriptions
+      and <code class="filename">contrib/dblink</code> (Jacob Champion)
+      <a class="ulink" href="https://postgr.es/c/f7b12b9f7" target="_top">§</a>
+     </p><p>
+      Previously, these checks were applied inconsistently.
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      Andrey Krasichkov, Bashir Altawil, and Zsolt Parragi
+      for reporting this problem.
+      (CVE-2026-14661)
+     </p></li><li class="listitem"><p>
+      Disallow declaring SQL functions as returning
+      type <code class="type">"any"</code> (Peter Geoghegan)
+      <a class="ulink" href="https://postgr.es/c/4ac399b6e" target="_top">§</a>
+     </p><p>
+      This allowed type violations.
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      Peter Geoghegan, Claude and Ada Logics
+      for reporting this problem.
+      (CVE-2026-18447)
+     </p></li><li class="listitem"><p>
+      Harden more memory-size calculations against integer overflow
+      (Álvaro Herrera)
+      <a class="ulink" href="https://postgr.es/c/aa2d0aefe" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/c152f62ac" target="_top">§</a>
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      Hillai Ben Sasson, Jayden Sarveshkumar, and Mehmet Ince
+      for reporting this problem.
+      (CVE-2026-120139)
+     </p></li><li class="listitem"><p>
+      Fix type confusion in set-returning functions that
+      return <code class="type">RECORD</code>, when materialized in a query's target
+      list (Melanie Plageman, Robert Haas)
+      <a class="ulink" href="https://postgr.es/c/19cff5432" target="_top">§</a>
+     </p><p>
+      The same tuple descriptor was used across multiple calls, which is
+      unsafe since the actual record type could vary.
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      Peter Geoghegan
+      for reporting this problem.
+      (CVE-2026-120141)
+     </p></li><li class="listitem"><p>
+      Cope with concurrent rowtype changes in PL/pgSQL record field
+      assignment (Tom Lane)
+      <a class="ulink" href="https://postgr.es/c/cac94a040" target="_top">§</a>
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      Claude and Ada Logics
+      for reporting this problem.
+      (CVE-2026-120151)
+     </p></li><li class="listitem"><p>
+      Support <span class="quote">“<span class="quote">tied</span>”</span> Perl objects in PL/Perl and associated
+      contrib modules (Andrey Rachitskiy)
+      <a class="ulink" href="https://postgr.es/c/26a89a81a" target="_top">§</a>
+     </p><p>
+      Up to now, if you passed a tied object to a PL/Perl operation, it
+      would most likely get treated as <code class="literal">undef</code>, since we
+      failed to perform Perl get magic on values we're passed.  Tied
+      hashes worked partially, in that you could read out their keys, but
+      the values always read as <code class="literal">undef</code>.
+     </p><p>
+      Originally this was intended as a master-only change, since it looks
+      like a feature addition.  But afterwards we discovered that assorted
+      security-grade misbehaviors could be triggered by tied objects even
+      without this patch.  Rather than trying to secure two sets of
+      behaviors, it seems best to back-patch this change first.
+      (CVE-2026-116326)
+     </p></li><li class="listitem"><p>
+      Fix PL/Perl to cope with errors thrown from tied objects
+      (Tom Lane, Andrew Dunstan)
+      <a class="ulink" href="https://postgr.es/c/ab70d013e" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/8d6ca4358" target="_top">§</a>
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      Ngoc Tran, the Anthropic OSS program, and Dwij Mehta
+      for reporting this problem.
+      (CVE-2026-116326)
+     </p></li><li class="listitem"><p>
+      Fix type confusion in
+      PL/Perl's <code class="function">get_perl_array_ref()</code> (Andrew Dunstan)
+      <a class="ulink" href="https://postgr.es/c/25baebeb2" target="_top">§</a>
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      Zheng Yu
+      for reporting this problem.
+      (CVE-2026-116309)
+     </p></li><li class="listitem"><p>
+      Fix use-after-free in scans of Perl arrays and hashes (Tom Lane,
+      Anthropic OSS program)
+      <a class="ulink" href="https://postgr.es/c/adbbabe18" target="_top">§</a>
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      the Anthropic OSS program
+      for reporting this problem.
+      (CVE-2026-116320)
+     </p></li><li class="listitem"><p>
+      Fix use-after-free
+      in <code class="function">plperl_return_next_internal()</code>
+      (Anthropic OSS program)
+      <a class="ulink" href="https://postgr.es/c/a78974d34" target="_top">§</a>
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      the Anthropic OSS program and Ngoc Tran
+      for reporting this problem.
+      (CVE-2026-116319)
+     </p></li><li class="listitem"><p>
+      In PL/Perl, fix use-after-free triggered by releasing a prepared
+      query that is being executed (Masahiko Sawada)
+      <a class="ulink" href="https://postgr.es/c/b4ebd7240" target="_top">§</a>
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      Zheng Yu and the Anthropic OSS program
+      for reporting this problem.
+      (CVE-2026-116307)
+     </p></li><li class="listitem"><p>
+      Fix use-after-free hazards in re-entrant use of PL/Tcl (Tom Lane)
+      <a class="ulink" href="https://postgr.es/c/05114072c" target="_top">§</a>
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      the Anthropic OSS program
+      for reporting this problem.
+      (CVE-2026-116323)
+     </p></li><li class="listitem"><p>
+      Reject re-entrant use of <code class="filename">contrib/dblink</code>
+      (Masahiko Sawada)
+      <a class="ulink" href="https://postgr.es/c/f0aa15186" target="_top">§</a>
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      Jiyong Ahn
+      for reporting this problem.
+      (CVE-2026-120147)
+     </p></li><li class="listitem"><p>
+      In <code class="filename">contrib/dict_int</code>, return NULL for
+      zero-length tokens (Nathan Bossart, Anthropic OSS program)
+      <a class="ulink" href="https://postgr.es/c/dec3a342d" target="_top">§</a>
+     </p><p>
+      This behavior is consistent with other text-search dictionary types,
+      and it avoids disclosure of server memory as was possible
+      previously.
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      Nathan Bossart and the Anthropic OSS program
+      for reporting this problem.
+      (CVE-2026-116308)
+     </p></li><li class="listitem"><p>
+      Make the <code class="literal">\[un]restrict</code> commands functional
+      in <span class="application">pg_dump</span>'s tar-format output (Noah Misch)
+      <a class="ulink" href="https://postgr.es/c/40a81579e" target="_top">§</a>
+     </p><p>
+      This provides the intended level of protection to users who make use
+      of the undocumented <code class="filename">restore.sql</code> tar member.
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      Pavel Kopylov
+      for reporting this problem.
+      (CVE-2026-116330)
+     </p></li><li class="listitem"><p>
+      Harden <span class="application">pg_restore</span> against corrupt archive
+      files (Dilip Kumar, Yonghwa Lee, Nathan Bossart)
+      <a class="ulink" href="https://postgr.es/c/cc13d5e0c" target="_top">§</a>
+     </p><p>
+      This patch fixes out-of-bounds accesses and file path traversal
+      hazards.  There remain other issues that don't seem to amount to
+      security bugs.
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      Dilip Kumar, Yonghwa Lee, OpenSec, and Ben Dixon
+      for reporting this problem.
+      (CVE-2026-116314)
+     </p></li><li class="listitem"><p>
+      Fix use of externally-controlled format string
+      in <span class="application">pg_basebackup</span> (Peter Eisentraut)
+      <a class="ulink" href="https://postgr.es/c/885dfee08" target="_top">§</a>
+     </p><p>
+      This problem could only be reached if files with unusual names exist
+      in the server's data directory.
+     </p><p>
+      The <span class="productname">PostgreSQL</span> Project thanks
+      Peter Eisentraut
+      for reporting this problem.
+      (CVE-2026-16240)
+     </p></li><li class="listitem"><p>
+      Disable btree index de-duplication support for the
+      <code class="type">bpchar</code> data type (Shihao Zhong, Peter Geoghegan)
+      <a class="ulink" href="https://postgr.es/c/80c32ab93" target="_top">§</a>
+     </p><p>
+      Index de-duplication is unsafe for <code class="type">bpchar</code> because its
+      notion of equality is weaker than bitwise equality.  In particular,
+      because <code class="type">bpchar</code> equality ignores trailing spaces, values
+      of different lengths can compare equal.  De-duplication then allows
+      index-only scans to return subtly wrong results.
+     </p><p>
+      This patch disables de-duplication for new index entries, but does
+      nothing about possible corruption of existing entries.  Therefore,
+      users who have btree indexes on <code class="type">bpchar</code> columns
+      should <code class="command">REINDEX</code> them after installing this update.
+     </p><p>
+      Note that this problem only applies to columns declared
+      as <code class="type">bpchar</code>, that is, lacking any length constraint.  The
+      more common usage of <code class="type">CHAR(<em class="replaceable"><code>n</code></em>)</code>
+      is not at risk, even though it shares the same underlying code,
+      because the length constraint forces otherwise-equal strings to have
+      the same length and thus to be bitwise equal.
+     </p></li><li class="listitem"><p>
+      Ensure that <code class="literal">VACUUM</code> cleans up all dead tuples in a
+      GIN index (Peter Geoghegan)
+      <a class="ulink" href="https://postgr.es/c/fb7c2a514" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/dd1634ddb" target="_top">§</a>
+     </p><p>
+      When a single <code class="literal">VACUUM</code> operation requires multiple
+      index scans (because it is removing more tuples than it can hold in
+      memory at once), it was possible to miss removing some index entries
+      that should be removed.  An additional bug involving a race with
+      leaf page splits had the same effect.  These bugs would eventually
+      lead to a corrupt index with entries pointing at unrelated table
+      rows.
+      <code class="command">REINDEX</code> is recommended if you suspect this has
+      happened.
+     </p></li><li class="listitem"><p>
+      Fix GIN posting tree page deletion after an incomplete page split
+      (Peter Geoghegan)
+      <a class="ulink" href="https://postgr.es/c/4dd227f51" target="_top">§</a>
+     </p><p>
+      The deletion step could incorrectly disconnect sibling pages,
+      causing subsequent index searches to miss rows.
+      <code class="command">REINDEX</code> is recommended if you suspect this has
+      happened.
+     </p></li><li class="listitem"><p>
+      Fix failure to update mutable <code class="structname">pg_index</code>
+      fields for TOAST-table indexes (Bharath Rupireddy)
+      <a class="ulink" href="https://postgr.es/c/17c5a0659" target="_top">§</a>
+     </p><p>
+      <code class="command">REINDEX CONCURRENTLY</code> can change these fields, but
+      the relation cache was not expecting that, allowing index updates to
+      be missed.  The end result could be errors about <span class="quote">“<span class="quote">missing
+      chunk number</span>”</span> due to missing index entries.  Fortunately,
+      these only represent index corruption; the TOAST table itself is
+      fine, so a <code class="command">REINDEX</code> will suffice to recover.
+     </p></li><li class="listitem"><p>
+      Perform join removal by editing the query's parse tree, rather than
+      trying to fix up the planner's derived data structures (Tom Lane,
+      Richard Guo, Shihao Zhong, Ayush Tiwari)
+      <a class="ulink" href="https://postgr.es/c/986870baa" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/38fe5a936" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/d15ab66f5" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/fc8ed6362" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/54ac06f31" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/8ea97ee34" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/9df23331f" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/533915857" target="_top">§</a>
+     </p><p>
+      The original implementation of join removal in the planner has had
+      numerous bugs over the years, including some that were never fixed.
+      It was inherently fragile because changes in the planner's derived
+      data structures often required adjustments in join removal, yet
+      there was no easy way to keep that code in sync.  Replace it with
+      code that modifies the far-simpler parse tree representation and
+      then loops around to re-generate all of the derived data.
+      This is a significant change that normally we'd never consider
+      back-patching, but the prospect of continuing bugs from the old
+      implementation has driven us to take the risk of doing so.
+     </p></li><li class="listitem"><p>
+      Fix assorted planner bugs triggered by lateral references
+     (Richard Guo)
+     <a class="ulink" href="https://postgr.es/c/e2a7f784c" target="_top">§</a>
+     <a class="ulink" href="https://postgr.es/c/aad7571d0" target="_top">§</a>
+     <a class="ulink" href="https://postgr.es/c/7fb765945" target="_top">§</a>
+     <a class="ulink" href="https://postgr.es/c/b03eb54b1" target="_top">§</a>
+     <a class="ulink" href="https://postgr.es/c/333d566c4" target="_top">§</a>
+     <a class="ulink" href="https://postgr.es/c/e89049cba" target="_top">§</a>
+     <a class="ulink" href="https://postgr.es/c/cdc21ba1b" target="_top">§</a>
+     <a class="ulink" href="https://postgr.es/c/8e9288030" target="_top">§</a>
+     <a class="ulink" href="https://postgr.es/c/a8b9a7fe4" target="_top">§</a>
+     <a class="ulink" href="https://postgr.es/c/d87257b2c" target="_top">§</a>
+     </p><p>
+      These mistakes could lead to incorrect query plans causing wrong
+      answers, or to internal planner errors such as <span class="quote">“<span class="quote">failed to
+      build any N-way joins</span>”</span>.
+     </p></li><li class="listitem"><p>
+      Ensure proper placement of qual clauses containing PlaceHolderVars
+      by assigning a relation ID to antijoins made from SubLinks (Richard
+      Guo)
+      <a class="ulink" href="https://postgr.es/c/ca4273866" target="_top">§</a>
+     </p><p>
+      This avoids edge cases where such a qual could be pushed into the
+      right-hand side of the antijoin, giving it the opposite of the
+      desired semantics.
+     </p></li><li class="listitem"><p>
+      Fix placement of PlaceHolderVars as nestloop parameters
+      (Richard Guo)
+      <a class="ulink" href="https://postgr.es/c/071fb9af2" target="_top">§</a>
+     </p><p>
+      In rare cases, planning could fail with <span class="quote">“<span class="quote">failed to assign all
+      NestLoopParams to plan nodes</span>”</span>, <span class="quote">“<span class="quote">plan should not
+      reference subplan's variable</span>”</span>, or <span class="quote">“<span class="quote">variable not found
+      in subplan target list</span>”</span> errors.
+     </p></li><li class="listitem"><p>
+      Avoid planner failure for sort keys that are PlaceHolderVars
+      (Richard Guo)
+      <a class="ulink" href="https://postgr.es/c/d9452ecf5" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/617555d74" target="_top">§</a>
+     </p><p>
+      Depending on the plan shape selected, such cases could produce
+      wrong results, or could fail with <span class="quote">“<span class="quote">variable not found in
+      subplan target lists</span>”</span>.
+     </p></li><li class="listitem"><p>
+      Fix incorrect dropping of outer join clauses after re-associating
+      outer joins (Richard Guo, Nitin Motiani)
+      <a class="ulink" href="https://postgr.es/c/78bc3b96c" target="_top">§</a>
+     </p></li><li class="listitem"><p>
+      Avoid <span class="quote">“<span class="quote">unsupported join alias expression</span>”</span> failures when
+      a whole-row Var references a join and appears below an outer join
+      (Richard Guo)
+      <a class="ulink" href="https://postgr.es/c/f73794bc1" target="_top">§</a>
+     </p></li><li class="listitem"><p>
+      Handle SubLinks correctly when expanding a whole-row join alias
+      reference (Richard Guo)
+      <a class="ulink" href="https://postgr.es/c/6bd71489d" target="_top">§</a>
+     </p><p>
+      This oversight led to errors like <span class="quote">“<span class="quote">cannot handle unplanned
+      sub-select</span>”</span> or <span class="quote">“<span class="quote">unrecognized node type</span>”</span>.
+     </p></li><li class="listitem"><p>
+      Don't assume that <code class="literal">DISTINCT ON</code> ensures uniqueness
+      of a subquery's output rows when the subquery's targetlist contains
+      any set-returning functions (Richard Guo)
+      <a class="ulink" href="https://postgr.es/c/8fc5b57ae" target="_top">§</a>
+     </p><p>
+      This doesn't follow, because the set-returning functions may be
+      evaluated after the de-duplication step.
+     </p></li><li class="listitem"><p>
+      Fix incorrect constant-folding of a <code class="literal">JSON</code>
+      constructor with a <code class="literal">RETURNING</code> clause inside a
+      simple-form <code class="literal">CASE</code> with a constant test expression
+      (Richard Guo)
+      <a class="ulink" href="https://postgr.es/c/27ef9097b" target="_top">§</a>
+     </p></li><li class="listitem"><p>
+      Fix incorrect behavior
+      of <code class="literal">MIN()</code>/<code class="literal">MAX()</code> index scans
+      when query specifies <code class="literal">FETCH ... WITH TIES</code>
+      (Chaitanya Choudhary)
+      <a class="ulink" href="https://postgr.es/c/a91d664d5" target="_top">§</a>
+     </p><p>
+      The <code class="literal">WITH TIES</code> option was accidentally copied into
+      the sub-SELECT generated to perform the index scan, possibly
+      triggering <span class="quote">“<span class="quote">more than one row returned by a subquery used as
+      an expression</span>”</span> errors.
+     </p></li><li class="listitem"><p>
+      Use the correct collation when unique-ifying a semijoin's righthand
+      side (Andrey Rachitskiy)
+      <a class="ulink" href="https://postgr.es/c/a9c9c4f76" target="_top">§</a>
+     </p><p>
+      This is an issue only if the join's comparison clause uses a
+      non-deterministic collation, since all deterministic collations
+      agree on string equality.  But if it does, it was possible to
+      produce incorrect results with too many rows.
+     </p></li><li class="listitem"><p>
+      Acquire a predicate lock on conflicting rows during <code class="literal">INSERT
+      ... ON CONFLICT</code> (Zsolt Parragi, Andrey Borodin)
+      <a class="ulink" href="https://postgr.es/c/80c9a58b4" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/b76127a88" target="_top">§</a>
+     </p><p>
+      Failure to do this resulted in incorrect behavior in serializable
+      mode, allowing concurrent updates that should have failed with a
+      serialization error.
+     </p></li><li class="listitem"><p>
+      Fix incorrect multi-column <code class="literal">RANGE</code> partition
+      pruning (David Rowley)
+      <a class="ulink" href="https://postgr.es/c/a0396c8e3" target="_top">§</a>
+     </p><p>
+      When performing partition pruning with a <code class="literal">RANGE</code>
+      partitioned table where pruning quals are only present for a leading
+      prefix of the partition key, it was possible for partition pruning
+      to prune away some partitions that shouldn't be pruned (leading to
+      missing some rows that should be found) and/or include some
+      partitions that were not needed.
+     </p></li><li class="listitem"><p>
+      Fix incorrect pruning of <code class="literal">DEFAULT</code> partitions in
+      range-partitioned tables that use <code class="literal">MINVALUE</code>
+      or <code class="literal">MAXVALUE</code> bounds (Ewan Young)
+      <a class="ulink" href="https://postgr.es/c/1d8a93336" target="_top">§</a>
+     </p><p>
+      In some cases the code would incorrectly conclude that
+      the <code class="literal">DEFAULT</code> partition needn't be scanned, causing
+      failure to find some rows that should match the query.
+     </p></li><li class="listitem"><p>
+      Fix problems with queries applying multiple sort keys to a single
+      column (David Rowley, Ayush Tiwari)
+      <a class="ulink" href="https://postgr.es/c/0500fb3ab" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/1d57f6ef7" target="_top">§</a>
+     </p><p>
+      Some queries could crash the backend, while in other cases the
+      additional sort specifications were ignored.  Ordinarily such
+      additional sort specifications are redundant anyway, since the first
+      one would fully determine the result ordering.  However, this is not
+      necessarily so with non-deterministic collations, or with queries
+      using different <code class="literal">ORDER BY</code> operators.
+     </p></li><li class="listitem"><p>
+      Avoid possible re-use of stale hash tables when a hashed SubPlan is
+      referenced in multiple places (Rahul Yadav)
+      <a class="ulink" href="https://postgr.es/c/06e46b651" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/1e9c734c2" target="_top">§</a>
+     </p></li><li class="listitem"><p>
+      Ensure that Memoize plan nodes use the correct input collation
+      (Shihao Zhong)
+      <a class="ulink" href="https://postgr.es/c/083d60e34" target="_top">§</a>
+     </p><p>
+      This matters only when using non-deterministic collations.
+     </p></li><li class="listitem"><p>
+      Fix wrong results from Memoize plans when a Param is a subexpression
+      of a cache key (Richard Guo)
+      <a class="ulink" href="https://postgr.es/c/b5ad785be" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/f1d27a922" target="_top">§</a>
+     </p></li><li class="listitem"><p>
+      Fix loss of parallel worker statistics for Memoize plan nodes
+      underneath a Gather (Tatsuya Kawata)
+      <a class="ulink" href="https://postgr.es/c/0896fb027" target="_top">§</a>
+     </p><p>
+      Only the statistics since the last rescan of the Gather were
+      reported by <code class="command">EXPLAIN ANALYZE</code>.
+     </p></li><li class="listitem"><p>
+      Don't create a shell type if a function definition specifies an
+      unknown return type name with array or type modifier syntax (Heikki
+      Linnakangas)
+      <a class="ulink" href="https://postgr.es/c/e5e841cc5" target="_top">§</a>
+     </p><p>
+      Such cases are surely errors, since you should create the type
+      before doing anything advanced with it.
+     </p></li><li class="listitem"><p>
+      Fix snapshot export and import to work properly on a snapshot taken
+      during recovery (Peter Geoghegan, Bertrand Drouvot)
+      <a class="ulink" href="https://postgr.es/c/d03ff3b75" target="_top">§</a>
+     </p><p>
+      The data layout is different in such a snapshot, but the
+      export/import logic didn't know that, so that the imported snapshot
+      behaved incorrectly.  This led not only to wrong answers within the
+      importing transaction, but possibly to persistent data corruption
+      due to it setting hint bits incorrectly.
+     </p><p>
+      This bug is known to be triggered by
+      parallel <span class="application">pg_dump</span>, when run on a
+      standby server.  In that context it could corrupt both the dump
+      output and the standby server's data.
+     </p></li><li class="listitem"><p>
+      Fix atomicity problem in transaction snapshot import (Chee Wooson)
+      <a class="ulink" href="https://postgr.es/c/7a392b0f6" target="_top">§</a>
+     </p><p>
+      There was a window in which onlookers might not see the source
+      transaction as still running, possibly allowing wrong decisions
+      by <code class="command">VACUUM</code> for example.
+     </p></li><li class="listitem"><p>
+      Fix GIN index searches for plain scalar strings in
+      strict <code class="type">jsonpath</code> queries (Rui Zhao)
+      <a class="ulink" href="https://postgr.es/c/0cf2c7e38" target="_top">§</a>
+     </p><p>
+      A <code class="literal">jsonb_ops</code> index scan for
+      a <code class="type">jsonpath</code> such as <code class="literal">strict $ ==
+      "scalar"</code> failed to find table entries that were
+      simply <code class="literal">"scalar"</code>.
+     </p></li><li class="listitem"><p>
+      Fix errors in extraction of GIN index scan conditions from jsonpath
+      queries (Tom Lane)
+      <a class="ulink" href="https://postgr.es/c/c138ab8a9" target="_top">§</a>
+     </p><p>
+      An <code class="literal">AND</code> operator underneath
+      a <code class="literal">NOT</code> operator could be misimplemented.
+      Also a method applied to a literal constant, for
+      example <code class="literal">"42".double()</code>, was not handled correctly.
+      These mistakes did not cause visible errors, but the GIN index
+      search would miss some or all of the rows that should match.
+     </p></li><li class="listitem"><p>
+      Fix edge-case error in SP-GiST quad-tree <code class="literal">&lt;@</code>
+      searches (John Naylor)
+      <a class="ulink" href="https://postgr.es/c/9cba87fe9" target="_top">§</a>
+     </p><p>
+      Due to roundoff error, the search might sometimes not descend into a
+      quadrant that it needs to search, leading to incomplete query
+      results.
+     </p></li><li class="listitem"><p>
+      Fix edge-case failures in SP-GiST quad-tree indexes (Ayush Tiwari)
+      <a class="ulink" href="https://postgr.es/c/235e15ec7" target="_top">§</a>
+     </p><p>
+      Roundoff errors could allow searches and insertions to fail
+      with <span class="quote">“<span class="quote">getQuadrant: impossible case</span>”</span> errors.
+     </p></li><li class="listitem"><p>
+      Accept empty <code class="type">tsquery</code> values in binary input
+      (Ayush Tiwari)
+      <a class="ulink" href="https://postgr.es/c/774c47de1" target="_top">§</a>
+     </p><p>
+      An empty <code class="type">tsquery</code> value is allowed elsewhere,
+      but <code class="function">tsqueryrecv()</code> failed.
+     </p></li><li class="listitem"><p>
+      Disallow zero-length lexemes and out-of-range phrase distance values
+      in binary input of <code class="type">tsquery</code> values (Tom Lane)
+      <a class="ulink" href="https://postgr.es/c/cdffe3375" target="_top">§</a>
+     </p><p>
+      These cases were already rejected during text input,
+      but <code class="function">tsqueryrecv()</code> omitted making equivalent
+      checks.  That allowed accepting values that would fail subsequent
+      dump/reload.
+     </p></li><li class="listitem"><p>
+      Treat operators-nested-too-deeply errors as soft errors
+      in <code class="type">tsquery</code> input and <code class="type">ltxtquery</code> input
+      (Tom Lane)
+      <a class="ulink" href="https://postgr.es/c/d4fae2993" target="_top">§</a>
+     </p></li><li class="listitem"><p>
+      Consistently enforce maximum lengths in <code class="type">tsvector</code>
+      and <code class="type">tsquery</code> (Tom Lane)
+      <a class="ulink" href="https://postgr.es/c/1fc1b82b2" target="_top">§</a>
+     </p><p>
+      Some places thought the maximum lexeme length
+      was <code class="literal">MAXSTRLEN</code> (2047), while others thought it
+      was <code class="literal">MAXSTRLEN-1</code>.  Fortunately, the looser bound
+      is correct, so make them all use <code class="literal">MAXSTRLEN</code>.
+      Likewise, some places were stricter than others about the total data
+      length limit, <code class="literal">MAXSTRPOS</code>.  These fixes avoid
+      situations where a validly-constructed value would fail dump/reload.
+     </p></li><li class="listitem"><p>
+      Fix <code class="function">right()</code> with a length argument
+      of <code class="literal">INT_MIN</code> (-2147483648) (Ewan Young)
+      <a class="ulink" href="https://postgr.es/c/48af47dcd" target="_top">§</a>
+     </p><p>
+      Due to integer overflow, the function returned the whole string
+      when it should return an empty string.
+     </p></li><li class="listitem"><p>
+      Fix <code class="function">pg_blocking_pids()</code> to account correctly for
+      relation extension locks (Bertrand Drouvot)
+      <a class="ulink" href="https://postgr.es/c/af42a7a82" target="_top">§</a>
+     </p></li><li class="listitem"><p>
+      Fix 32-vs-64-bit confusion
+      in <code class="function">pg_indexam_progress_phasename()</code> (Markos
+      Fountoulakis)
+      <a class="ulink" href="https://postgr.es/c/6f126b328" target="_top">§</a>
+     </p><p>
+      This function accidentally worked on common hardware, but could
+      misbehave on 32-bit or big-endian platforms.
+     </p></li><li class="listitem"><p>
+      Detect integer overflow in <code class="function">to_char()</code>
+      with <code class="literal">V</code> format (Andrey Rachitskiy)
+      <a class="ulink" href="https://postgr.es/c/55af98a45" target="_top">§</a>
+     </p><p>
+      If the data value is an integer, and multiplying it by the power of
+      ten implied by the <code class="literal">V</code> format causes integer
+      overflow, <code class="function">to_char()</code> silently emitted incorrect
+      digits.  Throw an integer overflow error instead.
+     </p></li><li class="listitem"><p>
+      Avoid integer overflow while calculating BRIN minmax_multi distances
+      for <code class="type">tid</code> values (Tomas Vondra)
+      <a class="ulink" href="https://postgr.es/c/7e0d03a91" target="_top">§</a>
+     </p><p>
+      Very large <code class="type">tid</code> values could result in negative
+      distances, which would end in making the index inefficient, though
+      not actually corrupt.
+     </p></li><li class="listitem"><p>
+      Avoid overflow while calculating BRIN minmax_multi distances
+      for numeric values, and handle NaNs properly (Kirill Reshke,
+      Tomas Vondra)
+      <a class="ulink" href="https://postgr.es/c/444b85032" target="_top">§</a>
+     </p><p>
+      These oversights could result in errors being thrown (preventing
+      index summarization), or in inefficient indexes.
+     </p></li><li class="listitem"><p>
+      Avoid overflow when computing differences for numeric ranges
+      (Kirill Reshke)
+      <a class="ulink" href="https://postgr.es/c/5c78685fc" target="_top">§</a>
+     </p><p>
+      In this context we want to return plus or minus infinity rather than
+      throwing an overflow error.
+     </p></li><li class="listitem"><p>
+      Support out-of-order <code class="literal">FLAG</code> lines in Hunspell affix
+      files (Ewan Young)
+      <a class="ulink" href="https://postgr.es/c/5827ddfc2" target="_top">§</a>
+     </p><p>
+      Hunspell affix files usually put the <code class="literal">FLAG</code> line
+      first, and our implementation silently depended on that.  If it came
+      after some lines whose meaning depends on
+      the <code class="literal">FLAG</code> setting, the result would be crashes or
+      failures to match compound words.  Fix the logic so that
+      the <code class="literal">FLAG</code> line can be anywhere.
+     </p></li><li class="listitem"><p>
+      Fix assorted errors in rule deparsing (Henson Choi)
+      <a class="ulink" href="https://postgr.es/c/f0595c3d8" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/b27d566f0" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/715bf0305" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/a5e96ebe7" target="_top">§</a>
+     </p><p>
+      Always print <code class="literal">AS</code> before a target-relation alias
+      in <code class="literal">UPDATE</code>, <code class="literal">DELETE</code>,
+      or <code class="literal">MERGE</code>, to avoid ambiguity if that alias
+      is <code class="literal">set</code>.  Also ensure
+      that <code class="literal"><em class="replaceable"><code>xml</code></em> IS DOCUMENT</code>
+      constructs and subquery left-hand arguments are adequately
+      parenthesized.
+      Also fix deparsing of <code class="literal">AT TIME ZONE</code> and similar
+      constructs in a view's <code class="literal">FROM</code> clause; these need
+      to be wrapped in a no-op <code class="literal">CAST</code>.
+      These errors could prevent dump restoration due to a syntax error in
+      a view, or cause reloaded views to be parsed as something different
+      from before.
+     </p></li><li class="listitem"><p>
+      Fix parser failure when a multi-row <code class="command">INSERT
+      ... VALUES</code> has a sub-SELECT in a target column subscript
+      (Amit Langote)
+      <a class="ulink" href="https://postgr.es/c/2dd680013" target="_top">§</a>
+     </p><p>
+      This led to <span class="quote">“<span class="quote">unexpected non-SELECT command in SubLink</span>”</span>.
+     </p></li><li class="listitem"><p>
+      Fix missed preprocessing of <code class="literal">WHERE</code> clauses
+      in <code class="literal">COPY FROM</code> (Nathan Bossart)
+      <a class="ulink" href="https://postgr.es/c/1955fd0b4" target="_top">§</a>
+     </p><p>
+      This oversight led to <span class="quote">“<span class="quote">cache lookup failed for
+      function 0</span>”</span> errors with negated operators, and probably in
+      other cases as well.
+     </p></li><li class="listitem"><p>
+      Fix race conditions with <code class="command">DROP TABLESPACE</code>
+      (Ayush Tiwari)
+      <a class="ulink" href="https://postgr.es/c/749dd8d1f" target="_top">§</a>
+     </p><p>
+      A <code class="command">DROP</code> executed concurrently with commands that
+      attempt to add new objects to the tablespace could end with
+      inconsistent catalog contents.
+     </p></li><li class="listitem"><p>
+      Cleanly reject operations on unlogged tables during recovery
+      (Jim Jones)
+      <a class="ulink" href="https://postgr.es/c/044887b60" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/391fded1e" target="_top">§</a>
+     </p><p>
+      An unlogged table will have no data on a standby, so reading it must
+      fail.  Most operations give an appropriate error for this,
+      but <code class="command">COPY ... TO</code> failed with an
+      internal <span class="quote">“<span class="quote">could not open file</span>”</span> error, as
+      did <code class="function">currtid2()</code>.
+     </p></li><li class="listitem"><p>
+      Fix inconsistent permissions checking for role membership changes
+      (ChangAo Chen)
+      <a class="ulink" href="https://postgr.es/c/dbda203fe" target="_top">§</a>
+     </p><p>
+      This fixes cases where what should be a permissions failure was
+      reported as an internal <span class="quote">“<span class="quote">no possible grantors</span>”</span> error.
+     </p></li><li class="listitem"><p>
+      Revert previous changes to free space map persistence (Alexander
+      Korotkov)
+      <a class="ulink" href="https://postgr.es/c/a8004e161" target="_top">§</a>
+     </p><p>
+      Commits c06d1a4ba et al. (included in the May 2026 releases) turned
+      out to cause more trouble than they fixed.
+     </p></li><li class="listitem"><p>
+      Avoid backend hang during temporary table cleanup at exit, if the
+      default transaction mode is <code class="literal">SERIALIZABLE READ ONLY
+      DEFERRABLE</code> (Andrey Rachitskiy)
+      <a class="ulink" href="https://postgr.es/c/a90cbbc86" target="_top">§</a>
+     </p><p>
+      Cleanup would block until concurrent serializable transactions
+      complete, which could be indefinitely if some of them are prepared
+      transactions.
+     </p></li><li class="listitem"><p>
+      Avoid crash when describing a <code class="command">FETCH</code> statement
+      whose cursor is gone (Dirkjan Bussink)
+      <a class="ulink" href="https://postgr.es/c/caa19f80d" target="_top">§</a>
+     </p></li><li class="listitem"><p>
+      If a vacuum delay sleep is requested while holding locks,
+      don't sleep (Kevin Rocker, Andrey Borodin, Mostafa)
+      <a class="ulink" href="https://postgr.es/c/226e86cda" target="_top">§</a>
+     </p><p>
+      Also, move several existing delay calls to points where it's
+      actually safe to sleep.
+     </p></li><li class="listitem"><p>
+      Avoid freeing the plan for a foreign-key enforcement query if the
+      plan is still in use (Lucas Jeffrey, Trakshan Mishra, Amit Langote)
+      <a class="ulink" href="https://postgr.es/c/e37a8075f" target="_top">§</a>
+     </p><p>
+      It was possible to reach this behavior in contrived cases, such as a
+      self-referencing ON DELETE CASCADE foreign key on tables with
+      triggers that perform DML.
+     </p></li><li class="listitem"><p>
+      Fix WAL-logging of multi-level page deletion in btree indexes
+      (Peter Geoghegan)
+      <a class="ulink" href="https://postgr.es/c/4bd8a9613" target="_top">§</a>
+     </p><p>
+      The WAL log could contain stale values for a to-be-deleted page's
+      sibling links, resulting in complaints on standby servers
+      if <code class="varname">wal_consistency_checking</code> is enabled.  Barring
+      a crash, the damage would shortly be repaired by completion of the
+      deletion action, so that this error was usually only cosmetic.
+     </p></li><li class="listitem"><p>
+      Ensure that state files for pending prepared transactions are
+      written out atomically during a checkpoint (Shihao Zhong)
+      <a class="ulink" href="https://postgr.es/c/11c87ab37" target="_top">§</a>
+     </p><p>
+      Previously it was possible for a crash to leave an invalid state
+      file behind, causing subsequent database startup to fail.
+     </p></li><li class="listitem"><p>
+      Do not start a checkpoint in the middle of aborting a prepared
+      transaction (Shihao Zhong)
+      <a class="ulink" href="https://postgr.es/c/bb4eabd6a" target="_top">§</a>
+     </p><p>
+      A crash would allow the transaction to be committed afterwards,
+      leading to inconsistent state.
+     </p></li><li class="listitem"><p>
+      Do not start a checkpoint in the middle of creating a multixact
+      (Shihao Zhong)
+      <a class="ulink" href="https://postgr.es/c/0d0bde0b0" target="_top">§</a>
+     </p><p>
+      This avoids possible data loss after a subsequent crash.
+     </p></li><li class="listitem"><p>
+      Fix possible loss of tuples updated by later-aborted subtransactions
+      (Shihao Zhong, Michael Paquier)
+      <a class="ulink" href="https://postgr.es/c/07d1b4418" target="_top">§</a>
+     </p><p>
+      A table rewrite (for example, <code class="command">CLUSTER</code>
+      or <code class="command">VACUUM FULL</code>) could discard such tuples as
+      invalid.
+     </p></li><li class="listitem"><p>
+      Do not lose tuple's <code class="type">tid</code> when storing it into a tuple
+      table slot (Virender Singla, Greg Burd)
+      <a class="ulink" href="https://postgr.es/c/c5c36ae6f" target="_top">§</a>
+     </p><p>
+      Some code paths neglected to copy the <code class="type">tid</code> field, which
+      could lead to data corruption or wrong query answers in unusual
+      cases.
+     </p></li><li class="listitem"><p>
+      Avoid race condition in marking a partitioned index valid (Andrey
+      Borodin, Kirill Reshke)
+      <a class="ulink" href="https://postgr.es/c/3bd5a4755" target="_top">§</a>
+     </p><p>
+      This could, for example, cause
+      parallel <span class="application">pg_restore</span> to fail due to trying
+      to recreate foreign key constraints too soon.
+     </p></li><li class="listitem"><p>
+      Fix checks for an aborted updating transaction in multixids
+      (Chee Wooson)
+      <a class="ulink" href="https://postgr.es/c/7cafc4abb" target="_top">§</a>
+     </p><p>
+      Known consequences of this coding error include
+      unexpected <span class="quote">“<span class="quote">new multixact has more than one updating
+      member</span>”</span> errors, as well as incorrect failures to update a
+      row.
+     </p></li><li class="listitem"><p>
+      A hash index scan that starts during a bucket split could miss some
+      index entries (Peter Geoghegan, Amit Kapila)
+      <a class="ulink" href="https://postgr.es/c/99ae176e4" target="_top">§</a>
+     </p></li><li class="listitem"><p>
+      Fix incorrect position tracking in TID Range Scans (Ewan Young,
+      David Rowley)
+      <a class="ulink" href="https://postgr.es/c/6ceac2e12" target="_top">§</a>
+     </p><p>
+      Sequences involving fetching backwards and then forwards again could
+      fail to scan all the way to the end of the range.
+     </p></li><li class="listitem"><p>
+      Avoid reading a potentially-torn copy of
+      the <code class="literal">pg_control</code> file for base backups (David
+      Steele)
+      <a class="ulink" href="https://postgr.es/c/5dc3cfbb9" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/38ecdfdc1" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/0cfd56254" target="_top">§</a>
+     </p><p>
+      A concurrent write to the file could result in including
+      inconsistent data in the backup.
+     </p></li><li class="listitem"><p>
+      Prevent making incorrect copies of non-relation files in base
+      backups (David Steele)
+      <a class="ulink" href="https://postgr.es/c/61aec3f3b" target="_top">§</a>
+     </p><p>
+      Files that routinely get replaced by atomic renames, such
+      as <code class="filename">postgresql.auto.conf</code>, could be truncated
+      or zero-padded in a backup made concurrently with such a
+      replacement.
+     </p></li><li class="listitem"><p>
+      Ensure that base backups report checksum failures affecting single
+      pages (Zsolt Parragi)
+      <a class="ulink" href="https://postgr.es/c/45c88d621" target="_top">§</a>
+     </p><p>
+      Due to a logic error, checksum failures were counted
+      in <code class="structname">pg_stat_database</code> only when more than one
+      page in the same file was corrupt.
+     </p></li><li class="listitem"><p>
+      Verify the syntax of the <code class="varname">output_plugin_libraries</code>
+      parameter when a value is assigned (Jacob Champion, Hayato Kuroda)
+      <a class="ulink" href="https://postgr.es/c/079638030" target="_top">§</a>
+     </p><p>
+      Previously, a syntactically-incorrect value could be put
+      into <code class="filename">postgresql.conf</code>, causing logical
+      replication to fail.
+     </p></li><li class="listitem"><p>
+      Avoid incorrect update of backend status flags during replication
+      slot invalidation (Vlad Lesin)
+      <a class="ulink" href="https://postgr.es/c/02c32116d" target="_top">§</a>
+     </p><p>
+      An invalidation done by an auxiliary process such as the
+      checkpointer could clobber the status field of an unrelated backend.
+      The consequences of this are difficult to predict, but one
+      possibility is that hot standby feedback could be effectively
+      disabled.
+     </p></li><li class="listitem"><p>
+      In logical replication, handle subtransaction aborts better
+      (Bingshuai Li, Hayato Kuroda, Zhijie Hou)
+      <a class="ulink" href="https://postgr.es/c/ff5ba5f19" target="_top">§</a>
+     </p><p>
+      If a subtransaction that made a catalog update aborts, logical
+      decoding mistakenly still believed that the update was effective,
+      potentially causing incorrect decoding output.
+     </p></li><li class="listitem"><p>
+      Avoid race condition when building an initial decoding snapshot
+      (Antonin Houska, Rui Zhao)
+      <a class="ulink" href="https://postgr.es/c/a33ffaf7b" target="_top">§</a>
+     </p><p>
+      There was a small risk of data corruption from using a snapshot that
+      includes transactions that have committed but not yet set their CLOG
+      status.
+     </p></li><li class="listitem"><p>
+      Avoid null-pointer crash with missing replication option values
+      in <code class="literal">pgoutput</code> logical replication sender (Zhijie
+      Hou)
+      <a class="ulink" href="https://postgr.es/c/e8191e13f" target="_top">§</a>
+     </p></li><li class="listitem"><p>
+      Fix small memory leak in <span class="application">pgoutput</span> with
+      streamed prepared transactions (Ayush Tiwari)
+      <a class="ulink" href="https://postgr.es/c/feb975917" target="_top">§</a>
+     </p></li><li class="listitem"><p>
+      Fix lost wakeups in physical WAL senders (Alex Speller)
+      <a class="ulink" href="https://postgr.es/c/2ac618d71" target="_top">§</a>
+     </p><p>
+      This fix corrects some cases where a WAL sender process could sleep
+      even though there is data waiting to be sent.
+     </p></li><li class="listitem"><p>
+      Fix duplicate creation of temporary replication slot when a WAL
+      receiver follows a timeline switch (ChangAo Chen)
+      <a class="ulink" href="https://postgr.es/c/58fb12f4a" target="_top">§</a>
+     </p><p>
+      This mistake led to a <span class="quote">“<span class="quote">could not create replication
+      slot</span>”</span> error followed by a restart of the WAL receiver, which
+      would then recover, so there was no permanent damage.
+     </p></li><li class="listitem"><p>
+      Fix race condition between logical replication subscriber and
+      concurrent index DDL (Mikhail Nikalayeu, Vignesh C)
+      <a class="ulink" href="https://postgr.es/c/2389f898e" target="_top">§</a>
+     </p><p>
+      Changing the state of a replication target relation's primary key or
+      replica identity index could cause the replication apply logic to
+      miss finding a matching row (but only once per such event).
+     </p></li><li class="listitem"><p>
+      Fix incorrect LSNs in WAL decoding error messages (Rahul Yadav)
+      <a class="ulink" href="https://postgr.es/c/bcb9d9051" target="_top">§</a>
+     </p><p>
+      These error messages reported the LSN of a WAL record that wasn't
+      the one they were actually complaining about.
+     </p></li><li class="listitem"><p>
+      Don't allow <code class="literal">REPLICA IDENTITY FULL</code> lookups to
+      select invalid indexes (Mikhail Nikalayeu)
+      <a class="ulink" href="https://postgr.es/c/b3272b49a" target="_top">§</a>
+     </p><p>
+      Previously, logical replication could try to use an index left
+      behind by a failed <code class="command">CREATE INDEX CONCURRENTLY</code>,
+      leading to wrong results since the index is likely incomplete.
+     </p></li><li class="listitem"><p>
+      Fix potential use-after-free cases in WAL sender (Ayush Tiwari)
+      <a class="ulink" href="https://postgr.es/c/078110c00" target="_top">§</a>
+     </p></li><li class="listitem"><p>
+      Avoid use-after-free in <code class="function">jsonb_set_lax()</code>
+      (John Naylor)
+      <a class="ulink" href="https://postgr.es/c/4a3177299" target="_top">§</a>
+     </p></li><li class="listitem"><p>
+      Fix double-free when <code class="literal">XMLSERIALIZE(... INDENT)</code>
+      output exceeds 1GB (Jim Jones)
+      <a class="ulink" href="https://postgr.es/c/582db3ee0" target="_top">§</a>
+     </p></li><li class="listitem"><p>
+      Fix null-pointer dereferences that could occur when a schema is
+      concurrently dropped (Baji Shaik)
+      <a class="ulink" href="https://postgr.es/c/a2732c986" target="_top">§</a>
+     </p></li><li class="listitem"><p>
+      Avoid null-pointer crash in logical subscription refresh when a
+      relevant relation is concurrently dropped (Satyanarayana Narlapuram,
+      Bharath Rupireddy)
+      <a class="ulink" href="https://postgr.es/c/ec8aaf845" target="_top">§</a>
+     </p></li><li class="listitem"><p>
+      Fix possible null-pointer dereference when building extended
+      statistics on expressions (Shihao Zhong, Michael Paquier)
+      <a class="ulink" href="https://postgr.es/c/0cea8f85e" target="_top">§</a>
+     </p><p>
+      This error was reachable only with unexpected (but legal) behavior
+      of a custom <code class="function">typanalyze</code> function.
+     </p></li><li class="listitem"><p>
+      Fix possibly-stale values of
+      <code class="structname">pg_locks</code>.<code class="structfield">waitstart</code>
+      (Shihao Zhong)
+      <a class="ulink" href="https://postgr.es/c/6f2f51084" target="_top">§</a>
+     </p></li><li class="listitem"><p>
+      Harden pgstats code against partially-completed local pgstats
+      entries (Michael Paquier)
+      <a class="ulink" href="https://postgr.es/c/203b96953" target="_top">§</a>
+     </p></li><li class="listitem"><p>
+      Fix cleanup of reused pgstats entries (Michael Paquier)
+      <a class="ulink" href="https://postgr.es/c/ae97ef28d" target="_top">§</a>
+     </p><p>
+      This error led to leakage of pgstats entries, which could result in
+      errors at backend exit or database shutdown.
+     </p></li><li class="listitem"><p>
+      Fix memory leaks caused by not releasing all data associated with a
+      WAL reader (Tomás Senart)
+      <a class="ulink" href="https://postgr.es/c/4c271dc21" target="_top">§</a>
+     </p><p>
+      In many cases this oversight did little harm because the containing
+      memory context would soon be reset or deleted.  However there are
+      cases where it could cause long-lived memory bloat, notably in the
+      checkpointer process.
+     </p></li><li class="listitem"><p>
+      Avoid memory bloat while computing <code class="literal">ndistinct</code>
+      extended statistics across many columns (Ilia Evdokimov)
+      <a class="ulink" href="https://postgr.es/c/050ad7edb" target="_top">§</a>
+     </p></li><li class="listitem"><p>
+      Fix buffer pin leak after a failed hash index bucket split cleanup
+      (Peter Geoghegan)
+      <a class="ulink" href="https://postgr.es/c/c180f965d" target="_top">§</a>
+     </p><p>
+      This coding error resulted in nothing worse than warnings about
+      resource leakage.
+     </p></li><li class="listitem"><p>
+      Ensure all relations opened for <code class="literal">AFTER</code> triggers
+      are closed again (Hayato Kuroda, David Rowley)
+      <a class="ulink" href="https://postgr.es/c/059aae612" target="_top">§</a>
+     </p><p>
+      This oversight triggered <span class="quote">“<span class="quote">resource was not closed</span>”</span>
+      warnings, but nothing more serious than that.
+     </p></li><li class="listitem"><p>
+      Fix PL/pgSQL's handling of <code class="type">anycompatiblemultirange</code>
+      arguments and results (Jeevan Chalke)
+      <a class="ulink" href="https://postgr.es/c/658e15092" target="_top">§</a>
+     </p><p>
+      This type had not been added to PL/pgSQL's knowledge of polymorphic
+      types, resulting in errors when trying to create or use a function
+      declared with it.
+     </p></li><li class="listitem"><p>
+      Harden PL/Perl and associated contrib modules
+      against <span class="quote">“<span class="quote">tied</span>”</span> Perl hashes and arrays (Tom Lane)
+      <a class="ulink" href="https://postgr.es/c/794473ec2" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/d54d3f5d9" target="_top">§</a>
+     </p><p>
+      Rely on <code class="function">av_count()</code> to decide the length of a
+      Perl array, rather than looking for a null pointer; and contrarily
+      be more wary about unexpected null value pointers from array and
+      hash fetches.  These cases are only known to arise in connection
+      with <span class="quote">“<span class="quote">tied</span>”</span> objects.
+     </p></li><li class="listitem"><p>
+      Avoid memory leakage in <span class="application">libpq</span> with
+      repeated GSS connections (Matt Carter, Tom Lane)
+      <a class="ulink" href="https://postgr.es/c/72216a245" target="_top">§</a>
+     </p></li><li class="listitem"><p>
+      Ensure that <span class="application">psql</span> counts all
+      the <code class="command">COPY FROM STDIN</code> commands appearing in a
+      multi-query command string (Zsolt Parragi)
+      <a class="ulink" href="https://postgr.es/c/52f1eaae6" target="_top">§</a>
+     </p><p>
+      After the fix for CVE-2026-6464, <span class="application">psql</span>
+      would reject multiple <code class="command">COPY FROM STDIN</code> commands
+      appearing in a single string, because it was not expecting more than
+      one <code class="command">COPY</code> operation to occur.
+     </p></li><li class="listitem"><p>
+      Make <span class="application">psql</span> cope better with out-of-memory
+      conditions during backslash command processing
+      (Fujii Masao)
+      <a class="ulink" href="https://postgr.es/c/3d41f014f" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/1c62efd14" target="_top">§</a>
+     </p></li><li class="listitem"><p>
+      Fix some small memory leaks in <span class="application">psql</span>
+      (Fujii Masao)
+      <a class="ulink" href="https://postgr.es/c/4d2c7beb6" target="_top">§</a>
+     </p></li><li class="listitem"><p>
+      Make <span class="application">pg_dump</span> dump column statistics
+      targets for indexes backing constraints (Zsolt Parragi)
+      <a class="ulink" href="https://postgr.es/c/cb157339c" target="_top">§</a>
+     </p><p>
+      Formerly <span class="application">pg_dump</span> would
+      emit <code class="literal">ALTER INDEX ... SET STATISTICS</code> commands when
+      needed for plain indexes, but not for indexes created
+      via <code class="literal">EXCLUDE</code> constraints on expressions.
+     </p></li><li class="listitem"><p>
+      In <span class="application">pg_dump</span>'s tar-format output, don't put
+      invalid <code class="literal">\restrict</code>/<code class="literal">\unrestrict</code>
+      commands into the <code class="filename">restore.sql</code> tar member (Pavel
+      Kopylov)
+      <a class="ulink" href="https://postgr.es/c/c5fcb19d0" target="_top">§</a>
+     </p></li><li class="listitem"><p>
+      Fix <code class="filename">contrib/file_fdw</code> to not crash
+      in <code class="command">ANALYZE</code> when the table has column default clauses
+      (Fujii Masao)
+      <a class="ulink" href="https://postgr.es/c/e9c45974a" target="_top">§</a>
+     </p></li><li class="listitem"><p>
+      Fix possible index corruption
+      in <code class="filename">contrib/pg_trgm</code> GiST indexes
+      (Nate Clark)
+      <a class="ulink" href="https://postgr.es/c/8ef710eb3" target="_top">§</a>
+     </p><p>
+      Combination of index entries could lose the flag identifying their
+      format, so that subsequent index searches could miss matching rows.
+     </p><p>
+      This fix does not repair existing indexes.  Users
+      should <code class="command">REINDEX</code>
+      existing <code class="literal">gist_trgm_ops</code> indexes after updating.
+     </p></li><li class="listitem"><p>
+      Fix error check in timer setup on Windows (Sehrope Sarkuni)
+      <a class="ulink" href="https://postgr.es/c/908589bdb" target="_top">§</a>
+     </p><p>
+      Failure to create a thread to manage timeouts was not detected,
+      leading to silent failure of subsequent timeout requests.
+     </p></li><li class="listitem"><p>
+      Use a non-locking initial test in TAS_SPIN on AArch64
+      (Nathan Bossart)
+      <a class="ulink" href="https://postgr.es/c/d45816c24" target="_top">§</a>
+     </p><p>
+      This code change has been shown to improve performance on many-core
+      AArch64 machines while not hurting performance on smaller ones;
+      moreover, it avoids a performance regression with newer Linux
+      kernels.
+     </p></li><li class="listitem"><p>
+      Update time zone data files to <span class="application">tzdata</span>
+      release 2026f (Tom Lane)
+      <a class="ulink" href="https://postgr.es/c/f1762b51c" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/3868ed7b3" target="_top">§</a>
+      <a class="ulink" href="https://postgr.es/c/cfd4b54cf" target="_top">§</a>
+     </p><p>
+      Canada's Northwest Territories are on year-round UTC-06
+      (effectively, permanent DST) beginning in November 2026.  This
+      affects only America/Inuvik as the rest of the territory is covered
+      by America/Edmonton, for which the equivalent change was released
+      in 2026c.  Similarly, Manitoba (America/Winnipeg) moves to
+      year-round UTC-05.  For now assume their TZ abbreviations will be
+      CST and EST respectively.
+     </p><p>
+      Cuba did not fall back on 2026-11-01; they will stay on DST this
+      winter (but apparently plan to revert to normal next year).
+     </p><p>
+      The backward-compatibility zone names EST5EDT, CST6CDT, MST7MDT, and
+      PST8PDT now have simpler behavior for old time stamps.  They use the
+      indicated UTC offsets and TZ abbreviations indefinitely far back,
+      rather than allowing aspects of the associated city-named zone's
+      historical behavior to leak through.  This conforms better to POSIX.
+     </p><p>
+      Historical corrections for Brazil, Colombia, Iran, and Ireland.
+     </p><p>
+      On Windows, <span class="application">initdb</span> will now recognize the
+      new time zone names that Microsoft has devised for the updated
+      Canadian zones.
+     </p></li></ul></div></div></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="release.html" title="Appendix E. Release Notes">Prev</a> </td><td width="20%" align="center"><a accesskey="u" href="release.html" title="Appendix E. Release Notes">Up</a></td><td width="40%" align="right"> <a accesskey="n" href="release-16-15.html" title="E.2. Release 16.15">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Appendix E. Release Notes </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="PostgreSQL 16.16 Documentation">Home</a></td><td width="40%" align="right" valign="top"> E.2. Release 16.15</td></tr></table></div></body></html>

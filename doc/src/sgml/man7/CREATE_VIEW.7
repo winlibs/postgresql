@@ -3,11 +3,11 @@
 .\"    Author: The PostgreSQL Global Development Group
 .\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
 .\"      Date: 2026
-.\"    Manual: PostgreSQL 16.15 Documentation
-.\"    Source: PostgreSQL 16.15
+.\"    Manual: PostgreSQL 16.16 Documentation
+.\"    Source: PostgreSQL 16.16
 .\"  Language: English
 .\"
-.TH "CREATE VIEW" "7" "2026" "PostgreSQL 16.15" "PostgreSQL 16.15 Documentation"
+.TH "CREATE VIEW" "7" "2026" "PostgreSQL 16.16" "PostgreSQL 16.16 Documentation"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -367,16 +367,25 @@ condition, the condition restricts which rows of the base relation are available
 \fBUPDATE\fR
 and
 \fBDELETE\fR
-statements on the view\&. However, an
+statements on the view\&. Likewise, an
+\fBINSERT\fR
+with an
+ON CONFLICT DO UPDATE
+clause may only act on a conflicting base\-relation row that is visible through the view: if the row does not satisfy the
+WHERE
+condition, or that of any view that the view is defined on, an error is raised\&. However, an
 \fBUPDATE\fR
-is allowed to change a row so that it no longer satisfies the
+or
+\fBINSERT\fR
+with an
+ON CONFLICT DO UPDATE
+clause is allowed to change a row so that it no longer satisfies the
 WHERE
 condition, and thus is no longer visible through the view\&. Similarly, an
 \fBINSERT\fR
 command can potentially insert base\-relation rows that do not satisfy the
 WHERE
-condition and thus are not visible through the view (ON CONFLICT UPDATE
-may similarly affect an existing row not visible through the view)\&. The
+condition and thus are not visible through the view\&. The
 CHECK OPTION
 may be used to prevent
 \fBINSERT\fR

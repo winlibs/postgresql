@@ -3,11 +3,11 @@
 .\"    Author: The PostgreSQL Global Development Group
 .\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
 .\"      Date: 2026
-.\"    Manual: PostgreSQL 16.15 Documentation
-.\"    Source: PostgreSQL 16.15
+.\"    Manual: PostgreSQL 16.16 Documentation
+.\"    Source: PostgreSQL 16.16
 .\"  Language: English
 .\"
-.TH "VALUES" "7" "2026" "PostgreSQL 16.15" "PostgreSQL 16.15 Documentation"
+.TH "VALUES" "7" "2026" "PostgreSQL 16.16" "PostgreSQL 16.16 Documentation"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -222,16 +222,13 @@ UPDATE employees SET salary = salary * v\&.increase
 .RE
 .\}
 .sp
-Note that an
-AS
-clause is required when
+Note that if
 \fBVALUES\fR
 is used in a
 FROM
-clause, just as is true for
-\fBSELECT\fR\&. It is not required that the
-AS
-clause specify names for all the columns, but it\*(Aqs good practice to do so\&. (The default column names for
+clause, a table alias is optional\&. Assigning alias names to the columns of the
+\fBVALUES\fR
+list is optional, but is good practice\&. (The default column names for
 \fBVALUES\fR
 are
 column1,

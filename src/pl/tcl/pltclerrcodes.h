@@ -266,6 +266,10 @@
 },
 
 {
+	"datum_version_mismatch", ERRCODE_DATUM_VERSION_MISMATCH
+},
+
+{
 	"not_an_xml_document", ERRCODE_NOT_AN_XML_DOCUMENT
 },
 

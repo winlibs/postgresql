@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>9.3. Mathematical Functions and Operators</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="functions-comparison.html" title="9.2. Comparison Functions and Operators" /><link rel="next" href="functions-string.html" title="9.4. String Functions and Operators" /></head><body id="docContent" class="container-fluid col-10"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="5" align="center">9.3. Mathematical Functions and Operators</th></tr><tr><td width="10%" align="left"><a accesskey="p" href="functions-comparison.html" title="9.2. Comparison Functions and Operators">Prev</a> </td><td width="10%" align="left"><a accesskey="u" href="functions.html" title="Chapter 9. Functions and Operators">Up</a></td><th width="60%" align="center">Chapter 9. Functions and Operators</th><td width="10%" align="right"><a accesskey="h" href="index.html" title="PostgreSQL 16.15 Documentation">Home</a></td><td width="10%" align="right"> <a accesskey="n" href="functions-string.html" title="9.4. String Functions and Operators">Next</a></td></tr></table><hr /></div><div class="sect1" id="FUNCTIONS-MATH"><div class="titlepage"><div><div><h2 class="title" style="clear: both">9.3. Mathematical Functions and Operators <a href="#FUNCTIONS-MATH" class="id_link">#</a></h2></div></div></div><p>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>9.3. Mathematical Functions and Operators</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="functions-comparison.html" title="9.2. Comparison Functions and Operators" /><link rel="next" href="functions-string.html" title="9.4. String Functions and Operators" /></head><body id="docContent" class="container-fluid col-10"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="5" align="center">9.3. Mathematical Functions and Operators</th></tr><tr><td width="10%" align="left"><a accesskey="p" href="functions-comparison.html" title="9.2. Comparison Functions and Operators">Prev</a> </td><td width="10%" align="left"><a accesskey="u" href="functions.html" title="Chapter 9. Functions and Operators">Up</a></td><th width="60%" align="center">Chapter 9. Functions and Operators</th><td width="10%" align="right"><a accesskey="h" href="index.html" title="PostgreSQL 16.16 Documentation">Home</a></td><td width="10%" align="right"> <a accesskey="n" href="functions-string.html" title="9.4. String Functions and Operators">Next</a></td></tr></table><hr /></div><div class="sect1" id="FUNCTIONS-MATH"><div class="titlepage"><div><div><h2 class="title" style="clear: both">9.3. Mathematical Functions and Operators <a href="#FUNCTIONS-MATH" class="id_link">#</a></h2></div></div></div><p>
     Mathematical operators are provided for many
     <span class="productname">PostgreSQL</span> types. For types without
     standard mathematical conventions
@@ -20,6 +20,11 @@
     as its argument(s).  Calls involving multiple argument data types, such
     as <code class="type">integer</code> <code class="literal">+</code> <code class="type">numeric</code>,
     are resolved by using the type appearing later in these lists.
+   </p><p>
+    The behavior of bitwise shifting, both left and right, has
+    platform-dependent behavior both in cases of left shifting that results in
+    a signed overflow and in cases of the results of shifting by more bits
+    than exist in the type or from shifting by a negative value.
    </p><div class="table" id="FUNCTIONS-MATH-OP-TABLE"><p class="title"><strong>Table 9.4. Mathematical Operators</strong></p><div class="table-contents"><table class="table" summary="Mathematical Operators" border="1"><colgroup><col /></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
         Operator
        </p>
@@ -244,7 +249,7 @@
        <p>
         Example(s)
        </p></th></tr></thead><tbody><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.6.2.2.1.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.7.2.2.1.1.1.1" class="indexterm"></a>
         <code class="function">abs</code> ( <em class="replaceable"><code>numeric_type</code></em> )
         → <code class="returnvalue"><em class="replaceable"><code>numeric_type</code></em></code>
        </p>
@@ -255,7 +260,7 @@
         <code class="literal">abs(-17.4)</code>
         → <code class="returnvalue">17.4</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.6.2.2.2.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.7.2.2.2.1.1.1" class="indexterm"></a>
         <code class="function">cbrt</code> ( <code class="type">double precision</code> )
         → <code class="returnvalue">double precision</code>
        </p>
@@ -266,7 +271,7 @@
         <code class="literal">cbrt(64.0)</code>
         → <code class="returnvalue">4</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.6.2.2.3.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.7.2.2.3.1.1.1" class="indexterm"></a>
         <code class="function">ceil</code> ( <code class="type">numeric</code> )
         → <code class="returnvalue">numeric</code>
        </p>
@@ -285,7 +290,7 @@
         <code class="literal">ceil(-42.8)</code>
         → <code class="returnvalue">-42</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.6.2.2.4.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.7.2.2.4.1.1.1" class="indexterm"></a>
         <code class="function">ceiling</code> ( <code class="type">numeric</code> )
         → <code class="returnvalue">numeric</code>
        </p>
@@ -301,7 +306,7 @@
         <code class="literal">ceiling(95.3)</code>
         → <code class="returnvalue">96</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.6.2.2.5.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.7.2.2.5.1.1.1" class="indexterm"></a>
         <code class="function">degrees</code> ( <code class="type">double precision</code> )
         → <code class="returnvalue">double precision</code>
        </p>
@@ -312,7 +317,7 @@
         <code class="literal">degrees(0.5)</code>
         → <code class="returnvalue">28.64788975654116</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.6.2.2.6.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.7.2.2.6.1.1.1" class="indexterm"></a>
         <code class="function">div</code> ( <em class="parameter"><code>y</code></em> <code class="type">numeric</code>,
         <em class="parameter"><code>x</code></em> <code class="type">numeric</code> )
         → <code class="returnvalue">numeric</code>
@@ -325,7 +330,7 @@
         <code class="literal">div(9, 4)</code>
         → <code class="returnvalue">2</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.6.2.2.7.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.7.2.2.7.1.1.1" class="indexterm"></a>
         <code class="function">erf</code> ( <code class="type">double precision</code> )
         → <code class="returnvalue">double precision</code>
        </p>
@@ -336,7 +341,7 @@
         <code class="literal">erf(1.0)</code>
         → <code class="returnvalue">0.8427007929497149</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.6.2.2.8.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.7.2.2.8.1.1.1" class="indexterm"></a>
         <code class="function">erfc</code> ( <code class="type">double precision</code> )
         → <code class="returnvalue">double precision</code>
        </p>
@@ -348,7 +353,7 @@
         <code class="literal">erfc(1.0)</code>
         → <code class="returnvalue">0.15729920705028513</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.6.2.2.9.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.7.2.2.9.1.1.1" class="indexterm"></a>
         <code class="function">exp</code> ( <code class="type">numeric</code> )
         → <code class="returnvalue">numeric</code>
        </p>
@@ -374,7 +379,7 @@
         <code class="literal">factorial(5)</code>
         → <code class="returnvalue">120</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.6.2.2.11.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.7.2.2.11.1.1.1" class="indexterm"></a>
         <code class="function">floor</code> ( <code class="type">numeric</code> )
         → <code class="returnvalue">numeric</code>
        </p>
@@ -393,7 +398,7 @@
         <code class="literal">floor(-42.8)</code>
         → <code class="returnvalue">-43</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.6.2.2.12.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.7.2.2.12.1.1.1" class="indexterm"></a>
         <code class="function">gcd</code> ( <em class="replaceable"><code>numeric_type</code></em>, <em class="replaceable"><code>numeric_type</code></em> )
         → <code class="returnvalue"><em class="replaceable"><code>numeric_type</code></em></code>
        </p>
@@ -407,7 +412,7 @@
         <code class="literal">gcd(1071, 462)</code>
         → <code class="returnvalue">21</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.6.2.2.13.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.7.2.2.13.1.1.1" class="indexterm"></a>
         <code class="function">lcm</code> ( <em class="replaceable"><code>numeric_type</code></em>, <em class="replaceable"><code>numeric_type</code></em> )
         → <code class="returnvalue"><em class="replaceable"><code>numeric_type</code></em></code>
        </p>
@@ -421,7 +426,7 @@
         <code class="literal">lcm(1071, 462)</code>
         → <code class="returnvalue">23562</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.6.2.2.14.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.7.2.2.14.1.1.1" class="indexterm"></a>
         <code class="function">ln</code> ( <code class="type">numeric</code> )
         → <code class="returnvalue">numeric</code>
        </p>
@@ -436,7 +441,7 @@
         <code class="literal">ln(2.0)</code>
         → <code class="returnvalue">0.6931471805599453</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.6.2.2.15.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.7.2.2.15.1.1.1" class="indexterm"></a>
         <code class="function">log</code> ( <code class="type">numeric</code> )
         → <code class="returnvalue">numeric</code>
        </p>
@@ -451,7 +456,7 @@
         <code class="literal">log(100)</code>
         → <code class="returnvalue">2</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.6.2.2.16.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.7.2.2.16.1.1.1" class="indexterm"></a>
         <code class="function">log10</code> ( <code class="type">numeric</code> )
         → <code class="returnvalue">numeric</code>
        </p>
@@ -477,7 +482,7 @@
        <code class="literal">log(2.0, 64.0)</code>
        → <code class="returnvalue">6.0000000000000000</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.6.2.2.18.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.7.2.2.18.1.1.1" class="indexterm"></a>
         <code class="function">min_scale</code> ( <code class="type">numeric</code> )
         → <code class="returnvalue">integer</code>
        </p>
@@ -489,7 +494,7 @@
         <code class="literal">min_scale(8.4100)</code>
         → <code class="returnvalue">2</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.6.2.2.19.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.7.2.2.19.1.1.1" class="indexterm"></a>
         <code class="function">mod</code> ( <em class="parameter"><code>y</code></em> <em class="replaceable"><code>numeric_type</code></em>,
         <em class="parameter"><code>x</code></em> <em class="replaceable"><code>numeric_type</code></em> )
         → <code class="returnvalue"><em class="replaceable"><code>numeric_type</code></em></code>
@@ -503,7 +508,7 @@
         <code class="literal">mod(9, 4)</code>
         → <code class="returnvalue">1</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.6.2.2.20.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.7.2.2.20.1.1.1" class="indexterm"></a>
         <code class="function">pi</code> (  )
         → <code class="returnvalue">double precision</code>
        </p>
@@ -514,7 +519,7 @@
         <code class="literal">pi()</code>
         → <code class="returnvalue">3.141592653589793</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.6.2.2.21.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.7.2.2.21.1.1.1" class="indexterm"></a>
         <code class="function">power</code> ( <em class="parameter"><code>a</code></em> <code class="type">numeric</code>,
         <em class="parameter"><code>b</code></em> <code class="type">numeric</code> )
         → <code class="returnvalue">numeric</code>
@@ -531,7 +536,7 @@
         <code class="literal">power(9, 3)</code>
         → <code class="returnvalue">729</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.6.2.2.22.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.7.2.2.22.1.1.1" class="indexterm"></a>
         <code class="function">radians</code> ( <code class="type">double precision</code> )
         → <code class="returnvalue">double precision</code>
        </p>
@@ -542,7 +547,7 @@
         <code class="literal">radians(45.0)</code>
         → <code class="returnvalue">0.7853981633974483</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.6.2.2.23.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.7.2.2.23.1.1.1" class="indexterm"></a>
         <code class="function">round</code> ( <code class="type">numeric</code> )
         → <code class="returnvalue">numeric</code>
        </p>
@@ -575,7 +580,7 @@
         <code class="literal">round(1234.56, -1)</code>
         → <code class="returnvalue">1230</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.6.2.2.25.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.7.2.2.25.1.1.1" class="indexterm"></a>
         <code class="function">scale</code> ( <code class="type">numeric</code> )
         → <code class="returnvalue">integer</code>
        </p>
@@ -586,7 +591,7 @@
         <code class="literal">scale(8.4100)</code>
         → <code class="returnvalue">4</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.6.2.2.26.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.7.2.2.26.1.1.1" class="indexterm"></a>
         <code class="function">sign</code> ( <code class="type">numeric</code> )
         → <code class="returnvalue">numeric</code>
        </p>
@@ -601,7 +606,7 @@
         <code class="literal">sign(-8.4)</code>
         → <code class="returnvalue">-1</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.6.2.2.27.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.7.2.2.27.1.1.1" class="indexterm"></a>
          <code class="function">sqrt</code> ( <code class="type">numeric</code> )
          → <code class="returnvalue">numeric</code>
        </p>
@@ -616,7 +621,7 @@
         <code class="literal">sqrt(2)</code>
         → <code class="returnvalue">1.4142135623730951</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.6.2.2.28.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.7.2.2.28.1.1.1" class="indexterm"></a>
         <code class="function">trim_scale</code> ( <code class="type">numeric</code> )
         → <code class="returnvalue">numeric</code>
        </p>
@@ -628,7 +633,7 @@
         <code class="literal">trim_scale(8.4100)</code>
         → <code class="returnvalue">8.41</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.6.2.2.29.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.7.2.2.29.1.1.1" class="indexterm"></a>
         <code class="function">trunc</code> ( <code class="type">numeric</code> )
         → <code class="returnvalue">numeric</code>
        </p>
@@ -658,7 +663,7 @@
         <code class="literal">trunc(42.4382, 2)</code>
         → <code class="returnvalue">42.43</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.6.2.2.31.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.7.2.2.31.1.1.1" class="indexterm"></a>
         <code class="function">width_bucket</code> ( <em class="parameter"><code>operand</code></em> <code class="type">numeric</code>, <em class="parameter"><code>low</code></em> <code class="type">numeric</code>, <em class="parameter"><code>high</code></em> <code class="type">numeric</code>, <em class="parameter"><code>count</code></em> <code class="type">integer</code> )
         → <code class="returnvalue">integer</code>
        </p>
@@ -718,7 +723,7 @@
        <p>
         Example(s)
        </p></th></tr></thead><tbody><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.8.2.2.1.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.9.2.2.1.1.1.1" class="indexterm"></a>
         <code class="function">random</code> ( )
         → <code class="returnvalue">double precision</code>
        </p>
@@ -729,7 +734,7 @@
         <code class="literal">random()</code>
         → <code class="returnvalue">0.897124072839091</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.8.2.2.2.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.9.2.2.2.1.1.1" class="indexterm"></a>
 
          <code class="function">random_normal</code> (
          [<span class="optional"> <em class="parameter"><code>mean</code></em> <code class="type">double precision</code>
@@ -745,7 +750,7 @@
         <code class="literal">random_normal(0.0, 1.0)</code>
         → <code class="returnvalue">0.051285419</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.8.2.2.3.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.9.2.2.3.1.1.1" class="indexterm"></a>
         <code class="function">setseed</code> ( <code class="type">double precision</code> )
         → <code class="returnvalue">void</code>
        </p>
@@ -784,7 +789,7 @@
        <p>
         Example(s)
        </p></th></tr></thead><tbody><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.11.2.2.1.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.12.2.2.1.1.1.1" class="indexterm"></a>
         <code class="function">acos</code> ( <code class="type">double precision</code> )
         → <code class="returnvalue">double precision</code>
        </p>
@@ -795,7 +800,7 @@
         <code class="literal">acos(1)</code>
         → <code class="returnvalue">0</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.11.2.2.2.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.12.2.2.2.1.1.1" class="indexterm"></a>
         <code class="function">acosd</code> ( <code class="type">double precision</code> )
         → <code class="returnvalue">double precision</code>
        </p>
@@ -806,7 +811,7 @@
         <code class="literal">acosd(0.5)</code>
         → <code class="returnvalue">60</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.11.2.2.3.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.12.2.2.3.1.1.1" class="indexterm"></a>
         <code class="function">asin</code> ( <code class="type">double precision</code> )
         → <code class="returnvalue">double precision</code>
        </p>
@@ -817,7 +822,7 @@
         <code class="literal">asin(1)</code>
         → <code class="returnvalue">1.5707963267948966</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.11.2.2.4.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.12.2.2.4.1.1.1" class="indexterm"></a>
         <code class="function">asind</code> ( <code class="type">double precision</code> )
         → <code class="returnvalue">double precision</code>
        </p>
@@ -828,7 +833,7 @@
         <code class="literal">asind(0.5)</code>
         → <code class="returnvalue">30</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.11.2.2.5.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.12.2.2.5.1.1.1" class="indexterm"></a>
         <code class="function">atan</code> ( <code class="type">double precision</code> )
         → <code class="returnvalue">double precision</code>
        </p>
@@ -839,7 +844,7 @@
         <code class="literal">atan(1)</code>
         → <code class="returnvalue">0.7853981633974483</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.11.2.2.6.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.12.2.2.6.1.1.1" class="indexterm"></a>
         <code class="function">atand</code> ( <code class="type">double precision</code> )
         → <code class="returnvalue">double precision</code>
        </p>
@@ -850,7 +855,7 @@
         <code class="literal">atand(1)</code>
         → <code class="returnvalue">45</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.11.2.2.7.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.12.2.2.7.1.1.1" class="indexterm"></a>
         <code class="function">atan2</code> ( <em class="parameter"><code>y</code></em> <code class="type">double precision</code>,
         <em class="parameter"><code>x</code></em> <code class="type">double precision</code> )
         → <code class="returnvalue">double precision</code>
@@ -864,7 +869,7 @@
         <code class="literal">atan2(1, 0)</code>
         → <code class="returnvalue">1.5707963267948966</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.11.2.2.8.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.12.2.2.8.1.1.1" class="indexterm"></a>
         <code class="function">atan2d</code> ( <em class="parameter"><code>y</code></em> <code class="type">double precision</code>,
         <em class="parameter"><code>x</code></em> <code class="type">double precision</code> )
         → <code class="returnvalue">double precision</code>
@@ -878,7 +883,7 @@
         <code class="literal">atan2d(1, 0)</code>
         → <code class="returnvalue">90</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.11.2.2.9.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.12.2.2.9.1.1.1" class="indexterm"></a>
         <code class="function">cos</code> ( <code class="type">double precision</code> )
         → <code class="returnvalue">double precision</code>
        </p>
@@ -889,7 +894,7 @@
         <code class="literal">cos(0)</code>
         → <code class="returnvalue">1</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.11.2.2.10.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.12.2.2.10.1.1.1" class="indexterm"></a>
         <code class="function">cosd</code> ( <code class="type">double precision</code> )
         → <code class="returnvalue">double precision</code>
        </p>
@@ -900,7 +905,7 @@
         <code class="literal">cosd(60)</code>
         → <code class="returnvalue">0.5</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.11.2.2.11.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.12.2.2.11.1.1.1" class="indexterm"></a>
         <code class="function">cot</code> ( <code class="type">double precision</code> )
         → <code class="returnvalue">double precision</code>
        </p>
@@ -911,7 +916,7 @@
         <code class="literal">cot(0.5)</code>
         → <code class="returnvalue">1.830487721712452</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.11.2.2.12.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.12.2.2.12.1.1.1" class="indexterm"></a>
         <code class="function">cotd</code> ( <code class="type">double precision</code> )
         → <code class="returnvalue">double precision</code>
        </p>
@@ -922,7 +927,7 @@
         <code class="literal">cotd(45)</code>
         → <code class="returnvalue">1</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.11.2.2.13.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.12.2.2.13.1.1.1" class="indexterm"></a>
         <code class="function">sin</code> ( <code class="type">double precision</code> )
         → <code class="returnvalue">double precision</code>
        </p>
@@ -933,7 +938,7 @@
         <code class="literal">sin(1)</code>
         → <code class="returnvalue">0.8414709848078965</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.11.2.2.14.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.12.2.2.14.1.1.1" class="indexterm"></a>
         <code class="function">sind</code> ( <code class="type">double precision</code> )
         → <code class="returnvalue">double precision</code>
        </p>
@@ -944,7 +949,7 @@
         <code class="literal">sind(30)</code>
         → <code class="returnvalue">0.5</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.11.2.2.15.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.12.2.2.15.1.1.1" class="indexterm"></a>
         <code class="function">tan</code> ( <code class="type">double precision</code> )
         → <code class="returnvalue">double precision</code>
        </p>
@@ -955,7 +960,7 @@
         <code class="literal">tan(1)</code>
         → <code class="returnvalue">1.5574077246549023</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.11.2.2.16.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.12.2.2.16.1.1.1" class="indexterm"></a>
         <code class="function">tand</code> ( <code class="type">double precision</code> )
         → <code class="returnvalue">double precision</code>
        </p>
@@ -984,7 +989,7 @@
        <p>
         Example(s)
        </p></th></tr></thead><tbody><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.14.2.2.1.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.15.2.2.1.1.1.1" class="indexterm"></a>
         <code class="function">sinh</code> ( <code class="type">double precision</code> )
         → <code class="returnvalue">double precision</code>
        </p>
@@ -995,7 +1000,7 @@
         <code class="literal">sinh(1)</code>
         → <code class="returnvalue">1.1752011936438014</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.14.2.2.2.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.15.2.2.2.1.1.1" class="indexterm"></a>
         <code class="function">cosh</code> ( <code class="type">double precision</code> )
         → <code class="returnvalue">double precision</code>
        </p>
@@ -1006,7 +1011,7 @@
         <code class="literal">cosh(0)</code>
         → <code class="returnvalue">1</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.14.2.2.3.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.15.2.2.3.1.1.1" class="indexterm"></a>
         <code class="function">tanh</code> ( <code class="type">double precision</code> )
         → <code class="returnvalue">double precision</code>
        </p>
@@ -1017,7 +1022,7 @@
         <code class="literal">tanh(1)</code>
         → <code class="returnvalue">0.7615941559557649</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.14.2.2.4.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.15.2.2.4.1.1.1" class="indexterm"></a>
         <code class="function">asinh</code> ( <code class="type">double precision</code> )
         → <code class="returnvalue">double precision</code>
        </p>
@@ -1028,7 +1033,7 @@
         <code class="literal">asinh(1)</code>
         → <code class="returnvalue">0.881373587019543</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.14.2.2.5.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.15.2.2.5.1.1.1" class="indexterm"></a>
         <code class="function">acosh</code> ( <code class="type">double precision</code> )
         → <code class="returnvalue">double precision</code>
        </p>
@@ -1039,7 +1044,7 @@
         <code class="literal">acosh(1)</code>
         → <code class="returnvalue">0</code>
        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
-        <a id="id-1.5.8.9.14.2.2.6.1.1.1" class="indexterm"></a>
+        <a id="id-1.5.8.9.15.2.2.6.1.1.1" class="indexterm"></a>
         <code class="function">atanh</code> ( <code class="type">double precision</code> )
         → <code class="returnvalue">double precision</code>
        </p>
@@ -1049,4 +1054,4 @@
        <p>
         <code class="literal">atanh(0.5)</code>
         → <code class="returnvalue">0.5493061443340548</code>
-       </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="functions-comparison.html" title="9.2. Comparison Functions and Operators">Prev</a> </td><td width="20%" align="center"><a accesskey="u" href="functions.html" title="Chapter 9. Functions and Operators">Up</a></td><td width="40%" align="right"> <a accesskey="n" href="functions-string.html" title="9.4. String Functions and Operators">Next</a></td></tr><tr><td width="40%" align="left" valign="top">9.2. Comparison Functions and Operators </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="PostgreSQL 16.15 Documentation">Home</a></td><td width="40%" align="right" valign="top"> 9.4. String Functions and Operators</td></tr></table></div></body></html>
+       </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="functions-comparison.html" title="9.2. Comparison Functions and Operators">Prev</a> </td><td width="20%" align="center"><a accesskey="u" href="functions.html" title="Chapter 9. Functions and Operators">Up</a></td><td width="40%" align="right"> <a accesskey="n" href="functions-string.html" title="9.4. String Functions and Operators">Next</a></td></tr><tr><td width="40%" align="left" valign="top">9.2. Comparison Functions and Operators </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="PostgreSQL 16.16 Documentation">Home</a></td><td width="40%" align="right" valign="top"> 9.4. String Functions and Operators</td></tr></table></div></body></html>

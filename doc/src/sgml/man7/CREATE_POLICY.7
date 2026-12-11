@@ -3,11 +3,11 @@
 .\"    Author: The PostgreSQL Global Development Group
 .\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
 .\"      Date: 2026
-.\"    Manual: PostgreSQL 14.24 Documentation
-.\"    Source: PostgreSQL 14.24
+.\"    Manual: PostgreSQL 14.25 Documentation
+.\"    Source: PostgreSQL 14.25
 .\"  Language: English
 .\"
-.TH "CREATE POLICY" "7" "2026" "PostgreSQL 14.24" "PostgreSQL 14.24 Documentation"
+.TH "CREATE POLICY" "7" "2026" "PostgreSQL 14.25" "PostgreSQL 14.25 Documentation"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -55,7 +55,7 @@ are checked against the expression specified in
 WITH CHECK\&. When a
 USING
 expression returns true for a given row then that row is visible to the user, while if false or null is returned then the row is not visible\&. Typically, no error occurs when a row is not visible, but see
-Table\ \&281
+Table\ \&282
 for exceptions\&. When a
 WITH CHECK
 expression returns true for a row then that row is inserted or updated, while if false or null is returned then an error occurs\&.
@@ -77,7 +77,7 @@ expressions are enforced before any other constraints\&.
 Policy names are per\-table\&. Therefore, one policy name can be used for many different tables and have a definition for each table which is appropriate to that table\&.
 .PP
 Policies can be applied for specific commands or for specific roles\&. The default for newly created policies is that they apply for all commands and roles, unless otherwise specified\&. Multiple policies may apply to a single command; see below for more details\&.
-Table\ \&281
+Table\ \&282
 summarizes how the different types of policy apply to specific commands\&.
 .PP
 For policies that can have both
@@ -154,7 +154,7 @@ boolean)\&. The conditional expression cannot contain any aggregate or window fu
 \fBUPDATE\fR
 or
 \fBDELETE\fR)\&. Typically, such rows are silently suppressed; no error is reported (but see
-Table\ \&281
+Table\ \&282
 for exceptions)\&.
 .RE
 .PP
@@ -442,7 +442,7 @@ WITH CHECK
 expression, as it only applies in cases where records are being deleted from the relation, so that there is no new row to check\&.
 .RE
 .PP
-Table\ \&281
+Table\ \&282
 summarizes how the different types of policy apply to specific commands\&. In the table,
 \(lqcheck\(rq
 means that the policy expression is checked and an error is thrown if it returns false or null, whereas
@@ -453,7 +453,7 @@ means that the row is silently ignored if the policy expression returns false or
 .nr an-no-space-flag 1
 .nr an-break-flag 1
 .br
-.B Table\ \&281.\ \&Policies Applied by Command Type
+.B Table\ \&282.\ \&Policies Applied by Command Type
 .TS
 allbox tab(:);
 lB lB lB lB s lB

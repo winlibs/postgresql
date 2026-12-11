@@ -3,11 +3,11 @@
 .\"    Author: The PostgreSQL Global Development Group
 .\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
 .\"      Date: 2026
-.\"    Manual: PostgreSQL 14.24 Documentation
-.\"    Source: PostgreSQL 14.24
+.\"    Manual: PostgreSQL 14.25 Documentation
+.\"    Source: PostgreSQL 14.25
 .\"  Language: English
 .\"
-.TH "PG_DUMP" "1" "2026" "PostgreSQL 14.24" "PostgreSQL 14.24 Documentation"
+.TH "PG_DUMP" "1" "2026" "PostgreSQL 14.25" "PostgreSQL 14.25 Documentation"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -832,13 +832,7 @@ prevents such issues, at the price of a harder\-to\-read dump script\&.
 Use the provided string as the
 psql
 \fB\erestrict\fR
-key in the dump output\&. This can only be specified for plain\-text dumps, i\&.e\&., when
-\fB\-\-format\fR
-is set to
-plain
-or the
-\fB\-\-format\fR
-option is omitted\&. If no restrict key is specified,
+key in the dump output\&. If no restrict key is specified,
 pg_dump
 will generate a random one as needed\&. Keys may contain only alphanumeric characters\&.
 .sp

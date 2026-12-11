@@ -2633,6 +2633,7 @@ extern Datum range_intersect_agg_transfn(PG_FUNCTION_ARGS);
 extern Datum range_contains_multirange(PG_FUNCTION_ARGS);
 extern Datum multirange_contained_by_range(PG_FUNCTION_ARGS);
 extern Datum pg_log_backend_memory_contexts(PG_FUNCTION_ARGS);
+extern Datum binary_upgrade_set_next_attribute_versions(PG_FUNCTION_ARGS);
 extern Datum pg_event_trigger_table_rewrite_oid(PG_FUNCTION_ARGS);
 extern Datum pg_event_trigger_table_rewrite_reason(PG_FUNCTION_ARGS);
 extern Datum pg_event_trigger_ddl_commands(PG_FUNCTION_ARGS);

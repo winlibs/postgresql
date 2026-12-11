@@ -266,6 +266,10 @@
 },
 
 {
+	"spiexceptions.DatumVersionMismatch", "DatumVersionMismatch", ERRCODE_DATUM_VERSION_MISMATCH
+},
+
+{
 	"spiexceptions.NotAnXmlDocument", "NotAnXmlDocument", ERRCODE_NOT_AN_XML_DOCUMENT
 },
 

@@ -98,6 +98,17 @@
 	 (relkind) == RELKIND_TOASTVALUE || \
 	 (relkind) == RELKIND_MATVIEW)
 
+/*
+ * Relation kinds with a rowtype.
+ */
+#define RELKIND_HAS_ROWTYPE(relkind) \
+	((relkind) == RELKIND_RELATION || \
+	 (relkind) == RELKIND_VIEW || \
+	 (relkind) == RELKIND_MATVIEW || \
+	 (relkind) == RELKIND_COMPOSITE_TYPE || \
+	 (relkind) == RELKIND_FOREIGN_TABLE || \
+	 (relkind) == RELKIND_PARTITIONED_TABLE)
+
 
 
 #endif							/* PG_CLASS_D_H */

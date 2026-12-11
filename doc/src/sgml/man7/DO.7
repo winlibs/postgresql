@@ -3,11 +3,11 @@
 .\"    Author: The PostgreSQL Global Development Group
 .\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
 .\"      Date: 2026
-.\"    Manual: PostgreSQL 14.24 Documentation
-.\"    Source: PostgreSQL 14.24
+.\"    Manual: PostgreSQL 14.25 Documentation
+.\"    Source: PostgreSQL 14.25
 .\"  Language: English
 .\"
-.TH "DO" "7" "2026" "PostgreSQL 14.24" "PostgreSQL 14.24 Documentation"
+.TH "DO" "7" "2026" "PostgreSQL 14.25" "PostgreSQL 14.25 Documentation"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -85,7 +85,8 @@ webuser:
 .RS 4
 .\}
 .nf
-DO $$DECLARE r record;
+DO $$
+DECLARE r record;
 BEGIN
     FOR r IN SELECT table_schema, table_name FROM information_schema\&.tables
              WHERE table_type = \*(AqVIEW\*(Aq AND table_schema = \*(Aqpublic\*(Aq

@@ -3,11 +3,11 @@
 .\"    Author: The PostgreSQL Global Development Group
 .\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
 .\"      Date: 2026
-.\"    Manual: PostgreSQL 14.24 Documentation
-.\"    Source: PostgreSQL 14.24
+.\"    Manual: PostgreSQL 14.25 Documentation
+.\"    Source: PostgreSQL 14.25
 .\"  Language: English
 .\"
-.TH "REASSIGN OWNED" "7" "2026" "PostgreSQL 14.24" "PostgreSQL 14.24 Documentation"
+.TH "REASSIGN OWNED" "7" "2026" "PostgreSQL 14.25" "PostgreSQL 14.25 Documentation"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -61,8 +61,13 @@ is often used to prepare for the removal of one or more roles\&. Because
 \fBREASSIGN OWNED\fR
 does not affect objects within other databases, it is usually necessary to execute this command in each database that contains objects owned by a role that is to be removed\&.
 .PP
-\fBREASSIGN OWNED\fR
-requires membership on both the source role(s) and the target role\&.
+You must have every privilege that an individual
+ALTER \&.\&.\&. OWNER TO
+would require you to have\&. Unlike
+ALTER TABLE \&.\&.\&. OWNER TO,
+ALTER TYPE \&.\&.\&. OWNER TO, and other relation and type ownership changes, this does not require the target role to have
+CREATE
+privilege on the containing schema\&.
 .PP
 The
 \fBDROP OWNED\fR

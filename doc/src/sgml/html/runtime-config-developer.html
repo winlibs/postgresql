@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>20.17. Developer Options</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="runtime-config-custom.html" title="20.16. Customized Options" /><link rel="next" href="runtime-config-short.html" title="20.18. Short Options" /></head><body id="docContent" class="container-fluid col-10"><div xmlns="http://www.w3.org/TR/xhtml1/transitional" class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="5" align="center">20.17. Developer Options</th></tr><tr><td width="10%" align="left"><a accesskey="p" href="runtime-config-custom.html" title="20.16. Customized Options">Prev</a> </td><td width="10%" align="left"><a accesskey="u" href="runtime-config.html" title="Chapter 20. Server Configuration">Up</a></td><th width="60%" align="center">Chapter 20. Server Configuration</th><td width="10%" align="right"><a accesskey="h" href="index.html" title="PostgreSQL 14.24 Documentation">Home</a></td><td width="10%" align="right"> <a accesskey="n" href="runtime-config-short.html" title="20.18. Short Options">Next</a></td></tr></table><hr></hr></div><div class="sect1" id="RUNTIME-CONFIG-DEVELOPER"><div class="titlepage"><div><div><h2 class="title" style="clear: both">20.17. Developer Options</h2></div></div></div><p>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>20.17. Developer Options</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="runtime-config-custom.html" title="20.16. Customized Options" /><link rel="next" href="runtime-config-short.html" title="20.18. Short Options" /></head><body id="docContent" class="container-fluid col-10"><div xmlns="http://www.w3.org/TR/xhtml1/transitional" class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="5" align="center">20.17. Developer Options</th></tr><tr><td width="10%" align="left"><a accesskey="p" href="runtime-config-custom.html" title="20.16. Customized Options">Prev</a> </td><td width="10%" align="left"><a accesskey="u" href="runtime-config.html" title="Chapter 20. Server Configuration">Up</a></td><th width="60%" align="center">Chapter 20. Server Configuration</th><td width="10%" align="right"><a accesskey="h" href="index.html" title="PostgreSQL 14.25 Documentation">Home</a></td><td width="10%" align="right"> <a accesskey="n" href="runtime-config-short.html" title="20.18. Short Options">Next</a></td></tr></table><hr></hr></div><div class="sect1" id="RUNTIME-CONFIG-DEVELOPER"><div class="titlepage"><div><div><h2 class="title" style="clear: both">20.17. Developer Options</h2></div></div></div><p>
      The following parameters are intended for developer testing, and
      should never be used on a production database.  However, some of
      them can be used to assist with the recovery of severely damaged
@@ -284,8 +284,23 @@ LOG:  CleanUpLock: deleting: lock(0xb7acd844) id(24688,24696,0,0,0,1)
         present in the table if the block header is still sane. If the header is
         corrupt an error will be reported even if this option is enabled. The
         default setting is <code class="literal">off</code>, and it can only be changed by a superuser.
-       </p></dd><dt id="GUC-ZERO-DAMAGED-PAGES"><span class="term"><code class="varname">zero_damaged_pages</code> (<code class="type">boolean</code>)
+       </p></dd><dt id="GUC-COMPOSITE-TYPE-MISMATCH"><span class="term"><code class="varname">composite_type_mismatch</code> (<code class="type">enum</code>)
       <a id="id-1.6.7.20.3.22.1.3" class="indexterm"></a>
+      </span></dt><dd><p>
+        Reading a composite value whose row type was altered in an
+        incompatible way after the value was created normally causes
+        <span class="productname">PostgreSQL</span> to report an error.
+        This parameter controls that behavior.  With the default,
+        <code class="literal">error</code>, an error is reported, aborting the current
+        transaction.  With <code class="literal">warn</code>, the system warns about
+        mismatches but allows execution to continue.  With
+        <code class="literal">disabled</code>, the check is not performed at all.
+       </p><p>
+        Settings other than <code class="literal">error</code> may <span class="emphasis"><em>cause
+        crashes, wrong results, or other serious problems</em></span>.
+        Only superusers can change this setting.
+       </p></dd><dt id="GUC-ZERO-DAMAGED-PAGES"><span class="term"><code class="varname">zero_damaged_pages</code> (<code class="type">boolean</code>)
+      <a id="id-1.6.7.20.3.23.1.3" class="indexterm"></a>
       </span></dt><dd><p>
         Detection of a damaged page header normally causes
         <span class="productname">PostgreSQL</span> to report an error, aborting the current
@@ -303,7 +318,7 @@ LOG:  CleanUpLock: deleting: lock(0xb7acd844) id(24688,24696,0,0,0,1)
         default setting is <code class="literal">off</code>, and it can only be changed
         by a superuser.
        </p></dd><dt id="GUC-IGNORE-INVALID-PAGES"><span class="term"><code class="varname">ignore_invalid_pages</code> (<code class="type">boolean</code>)
-      <a id="id-1.6.7.20.3.23.1.3" class="indexterm"></a>
+      <a id="id-1.6.7.20.3.24.1.3" class="indexterm"></a>
       </span></dt><dd><p>
         If set to <code class="literal">off</code> (the default), detection of
         WAL records having references to invalid pages during
@@ -319,7 +334,7 @@ LOG:  CleanUpLock: deleting: lock(0xb7acd844) id(24688,24696,0,0,0,1)
         The parameter can only be set at server start. It only has effect
         during recovery or in standby mode.
        </p></dd><dt id="GUC-JIT-DEBUGGING-SUPPORT"><span class="term"><code class="varname">jit_debugging_support</code> (<code class="type">boolean</code>)
-      <a id="id-1.6.7.20.3.24.1.3" class="indexterm"></a>
+      <a id="id-1.6.7.20.3.25.1.3" class="indexterm"></a>
       </span></dt><dd><p>
         If LLVM has the required functionality, register generated functions
         with <span class="productname">GDB</span>.  This makes debugging easier.
@@ -327,7 +342,7 @@ LOG:  CleanUpLock: deleting: lock(0xb7acd844) id(24688,24696,0,0,0,1)
         Only superusers can change this parameter at session start,
         and it cannot be changed at all within a session.
        </p></dd><dt id="GUC-JIT-DUMP-BITCODE"><span class="term"><code class="varname">jit_dump_bitcode</code> (<code class="type">boolean</code>)
-      <a id="id-1.6.7.20.3.25.1.3" class="indexterm"></a>
+      <a id="id-1.6.7.20.3.26.1.3" class="indexterm"></a>
       </span></dt><dd><p>
         Writes the generated <span class="productname">LLVM</span> IR out to the
         file system, inside <a class="xref" href="runtime-config-file-locations.html#GUC-DATA-DIRECTORY">data_directory</a>. This is only
@@ -335,13 +350,13 @@ LOG:  CleanUpLock: deleting: lock(0xb7acd844) id(24688,24696,0,0,0,1)
         The default setting is <code class="literal">off</code>.
         This parameter can only be changed by a superuser.
        </p></dd><dt id="GUC-JIT-EXPRESSIONS"><span class="term"><code class="varname">jit_expressions</code> (<code class="type">boolean</code>)
-      <a id="id-1.6.7.20.3.26.1.3" class="indexterm"></a>
+      <a id="id-1.6.7.20.3.27.1.3" class="indexterm"></a>
       </span></dt><dd><p>
         Determines whether expressions are JIT compiled, when JIT compilation
         is activated (see <a class="xref" href="jit-decision.html" title="32.2. When to JIT?">Section 32.2</a>).  The default is
         <code class="literal">on</code>.
        </p></dd><dt id="GUC-JIT-PROFILING-SUPPORT"><span class="term"><code class="varname">jit_profiling_support</code> (<code class="type">boolean</code>)
-      <a id="id-1.6.7.20.3.27.1.3" class="indexterm"></a>
+      <a id="id-1.6.7.20.3.28.1.3" class="indexterm"></a>
       </span></dt><dd><p>
         If LLVM has the required functionality, emit the data needed to allow
         <span class="productname">perf</span> to profile functions generated by JIT.
@@ -351,13 +366,13 @@ LOG:  CleanUpLock: deleting: lock(0xb7acd844) id(24688,24696,0,0,0,1)
         Only superusers can change this parameter at session start,
         and it cannot be changed at all within a session.
        </p></dd><dt id="GUC-JIT-TUPLE-DEFORMING"><span class="term"><code class="varname">jit_tuple_deforming</code> (<code class="type">boolean</code>)
-      <a id="id-1.6.7.20.3.28.1.3" class="indexterm"></a>
+      <a id="id-1.6.7.20.3.29.1.3" class="indexterm"></a>
       </span></dt><dd><p>
         Determines whether tuple deforming is JIT compiled, when JIT
         compilation is activated (see <a class="xref" href="jit-decision.html" title="32.2. When to JIT?">Section 32.2</a>).
         The default is <code class="literal">on</code>.
        </p></dd><dt id="GUC-REMOVE-TEMP-FILES-AFTER-CRASH"><span class="term"><code class="varname">remove_temp_files_after_crash</code> (<code class="type">boolean</code>)
-      <a id="id-1.6.7.20.3.29.1.3" class="indexterm"></a>
+      <a id="id-1.6.7.20.3.30.1.3" class="indexterm"></a>
       </span></dt><dd><p>
         When set to <code class="literal">on</code>, which is the default,
         <span class="productname">PostgreSQL</span> will automatically remove
@@ -366,4 +381,4 @@ LOG:  CleanUpLock: deleting: lock(0xb7acd844) id(24688,24696,0,0,0,1)
         may however result in accumulation of useless files. This parameter
         can only be set in the <code class="filename">postgresql.conf</code> file or on
         the server command line.
-       </p></dd></dl></div></div><div xmlns="http://www.w3.org/TR/xhtml1/transitional" class="navfooter"><hr></hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="runtime-config-custom.html" title="20.16. Customized Options">Prev</a> </td><td width="20%" align="center"><a accesskey="u" href="runtime-config.html" title="Chapter 20. Server Configuration">Up</a></td><td width="40%" align="right"> <a accesskey="n" href="runtime-config-short.html" title="20.18. Short Options">Next</a></td></tr><tr><td width="40%" align="left" valign="top">20.16. Customized Options </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="PostgreSQL 14.24 Documentation">Home</a></td><td width="40%" align="right" valign="top"> 20.18. Short Options</td></tr></table></div></body></html>
+       </p></dd></dl></div></div><div xmlns="http://www.w3.org/TR/xhtml1/transitional" class="navfooter"><hr></hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="runtime-config-custom.html" title="20.16. Customized Options">Prev</a> </td><td width="20%" align="center"><a accesskey="u" href="runtime-config.html" title="Chapter 20. Server Configuration">Up</a></td><td width="40%" align="right"> <a accesskey="n" href="runtime-config-short.html" title="20.18. Short Options">Next</a></td></tr><tr><td width="40%" align="left" valign="top">20.16. Customized Options </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="PostgreSQL 14.25 Documentation">Home</a></td><td width="40%" align="right" valign="top"> 20.18. Short Options</td></tr></table></div></body></html>

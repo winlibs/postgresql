@@ -2425,7 +2425,6 @@ static JsonPathString scanstring;
 /* Handles to the buffer that the lexer uses internally */
 static YY_BUFFER_STATE scanbufhandle;
 static char *scanbuf;
-static int	scanbuflen;
 
 static void addstring(bool init, char *s, int l);
 static void addchar(bool init, char s);
@@ -2445,7 +2444,7 @@ fprintf_to_ereport(const char *fmt, const char *msg)
 
 /* LCOV_EXCL_START */
 
-#line 2449 "jsonpath_scan.c"
+#line 2448 "jsonpath_scan.c"
 #define YY_NO_INPUT 1
 /*
  * We use exclusive states for quoted and non-quoted strings,
@@ -2458,7 +2457,7 @@ fprintf_to_ereport(const char *fmt, const char *msg)
  */
 
 /* "other" means anything that's not special, blank, or '\' or '"' */
-#line 2462 "jsonpath_scan.c"
+#line 2461 "jsonpath_scan.c"
 
 #define INITIAL 0
 #define xq 1
@@ -2687,10 +2686,10 @@ YY_DECL
 		}
 
 	{
-#line 97 "jsonpath_scan.l"
+#line 96 "jsonpath_scan.l"
 
 
-#line 2694 "jsonpath_scan.c"
+#line 2693 "jsonpath_scan.c"
 
 	while ( /*CONSTCOND*/1 )		/* loops until end-of-file is reached */
 		{
@@ -2729,7 +2728,7 @@ do_action:	/* This label is used only to access EOF actions. */
 	{ /* beginning of action switch */
 case 1:
 YY_RULE_SETUP
-#line 99 "jsonpath_scan.l"
+#line 98 "jsonpath_scan.l"
 {
 									addstring(false, yytext, yyleng);
 								}
@@ -2737,7 +2736,7 @@ YY_RULE_SETUP
 case 2:
 /* rule 2 can match eol */
 YY_RULE_SETUP
-#line 103 "jsonpath_scan.l"
+#line 102 "jsonpath_scan.l"
 {
 									yylval->str = scanstring;
 									BEGIN INITIAL;
@@ -2746,7 +2745,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 3:
 YY_RULE_SETUP
-#line 109 "jsonpath_scan.l"
+#line 108 "jsonpath_scan.l"
 {
 									yylval->str = scanstring;
 									BEGIN xc;
@@ -2754,7 +2753,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 4:
 YY_RULE_SETUP
-#line 114 "jsonpath_scan.l"
+#line 113 "jsonpath_scan.l"
 {
 									yylval->str = scanstring;
 									yyless(0);
@@ -2763,7 +2762,7 @@ YY_RULE_SETUP
 								}
 	YY_BREAK
 case YY_STATE_EOF(xnq):
-#line 121 "jsonpath_scan.l"
+#line 120 "jsonpath_scan.l"
 {
 									yylval->str = scanstring;
 									BEGIN INITIAL;
@@ -2772,57 +2771,57 @@ case YY_STATE_EOF(xnq):
 	YY_BREAK
 case 5:
 YY_RULE_SETUP
-#line 127 "jsonpath_scan.l"
+#line 126 "jsonpath_scan.l"
 { addchar(false, '\b'); }
 	YY_BREAK
 case 6:
 YY_RULE_SETUP
-#line 129 "jsonpath_scan.l"
+#line 128 "jsonpath_scan.l"
 { addchar(false, '\f'); }
 	YY_BREAK
 case 7:
 YY_RULE_SETUP
-#line 131 "jsonpath_scan.l"
+#line 130 "jsonpath_scan.l"
 { addchar(false, '\n'); }
 	YY_BREAK
 case 8:
 YY_RULE_SETUP
-#line 133 "jsonpath_scan.l"
+#line 132 "jsonpath_scan.l"
 { addchar(false, '\r'); }
 	YY_BREAK
 case 9:
 YY_RULE_SETUP
-#line 135 "jsonpath_scan.l"
+#line 134 "jsonpath_scan.l"
 { addchar(false, '\t'); }
 	YY_BREAK
 case 10:
 YY_RULE_SETUP
-#line 137 "jsonpath_scan.l"
+#line 136 "jsonpath_scan.l"
 { addchar(false, '\v'); }
 	YY_BREAK
 case 11:
 YY_RULE_SETUP
-#line 139 "jsonpath_scan.l"
+#line 138 "jsonpath_scan.l"
 { parseUnicode(yytext, yyleng); }
 	YY_BREAK
 case 12:
 YY_RULE_SETUP
-#line 141 "jsonpath_scan.l"
+#line 140 "jsonpath_scan.l"
 { parseHexChar(yytext); }
 	YY_BREAK
 case 13:
 YY_RULE_SETUP
-#line 143 "jsonpath_scan.l"
+#line 142 "jsonpath_scan.l"
 { yyerror(NULL, "invalid unicode sequence"); }
 	YY_BREAK
 case 14:
 YY_RULE_SETUP
-#line 145 "jsonpath_scan.l"
+#line 144 "jsonpath_scan.l"
 { yyerror(NULL, "invalid hex character sequence"); }
 	YY_BREAK
 case 15:
 YY_RULE_SETUP
-#line 147 "jsonpath_scan.l"
+#line 146 "jsonpath_scan.l"
 {
 								/* throw back the \\, and treat as unicode */
 								yyless(yyleng - 1);
@@ -2831,22 +2830,22 @@ YY_RULE_SETUP
 	YY_BREAK
 case 16:
 YY_RULE_SETUP
-#line 153 "jsonpath_scan.l"
+#line 152 "jsonpath_scan.l"
 { addchar(false, yytext[1]); }
 	YY_BREAK
 case 17:
 YY_RULE_SETUP
-#line 155 "jsonpath_scan.l"
+#line 154 "jsonpath_scan.l"
 { yyerror(NULL, "unexpected end after backslash"); }
 	YY_BREAK
 case YY_STATE_EOF(xq):
 case YY_STATE_EOF(xvq):
-#line 157 "jsonpath_scan.l"
+#line 156 "jsonpath_scan.l"
 { yyerror(NULL, "unexpected end of quoted string"); }
 	YY_BREAK
 case 18:
 YY_RULE_SETUP
-#line 159 "jsonpath_scan.l"
+#line 158 "jsonpath_scan.l"
 {
 									yylval->str = scanstring;
 									BEGIN INITIAL;
@@ -2855,7 +2854,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 19:
 YY_RULE_SETUP
-#line 165 "jsonpath_scan.l"
+#line 164 "jsonpath_scan.l"
 {
 									yylval->str = scanstring;
 									BEGIN INITIAL;
@@ -2865,87 +2864,87 @@ YY_RULE_SETUP
 case 20:
 /* rule 20 can match eol */
 YY_RULE_SETUP
-#line 171 "jsonpath_scan.l"
+#line 170 "jsonpath_scan.l"
 { addstring(false, yytext, yyleng); }
 	YY_BREAK
 case 21:
 YY_RULE_SETUP
-#line 173 "jsonpath_scan.l"
+#line 172 "jsonpath_scan.l"
 { BEGIN INITIAL; }
 	YY_BREAK
 case 22:
 /* rule 22 can match eol */
 YY_RULE_SETUP
-#line 175 "jsonpath_scan.l"
+#line 174 "jsonpath_scan.l"
 { }
 	YY_BREAK
 case 23:
 YY_RULE_SETUP
-#line 177 "jsonpath_scan.l"
+#line 176 "jsonpath_scan.l"
 { }
 	YY_BREAK
 case YY_STATE_EOF(xc):
-#line 179 "jsonpath_scan.l"
+#line 178 "jsonpath_scan.l"
 { yyerror(NULL, "unexpected end of comment"); }
 	YY_BREAK
 case 24:
 YY_RULE_SETUP
-#line 181 "jsonpath_scan.l"
+#line 180 "jsonpath_scan.l"
 { return AND_P; }
 	YY_BREAK
 case 25:
 YY_RULE_SETUP
-#line 183 "jsonpath_scan.l"
+#line 182 "jsonpath_scan.l"
 { return OR_P; }
 	YY_BREAK
 case 26:
 YY_RULE_SETUP
-#line 185 "jsonpath_scan.l"
+#line 184 "jsonpath_scan.l"
 { return NOT_P; }
 	YY_BREAK
 case 27:
 YY_RULE_SETUP
-#line 187 "jsonpath_scan.l"
+#line 186 "jsonpath_scan.l"
 { return ANY_P; }
 	YY_BREAK
 case 28:
 YY_RULE_SETUP
-#line 189 "jsonpath_scan.l"
+#line 188 "jsonpath_scan.l"
 { return LESS_P; }
 	YY_BREAK
 case 29:
 YY_RULE_SETUP
-#line 191 "jsonpath_scan.l"
+#line 190 "jsonpath_scan.l"
 { return LESSEQUAL_P; }
 	YY_BREAK
 case 30:
 YY_RULE_SETUP
-#line 193 "jsonpath_scan.l"
+#line 192 "jsonpath_scan.l"
 { return EQUAL_P; }
 	YY_BREAK
 case 31:
 YY_RULE_SETUP
-#line 195 "jsonpath_scan.l"
+#line 194 "jsonpath_scan.l"
 { return NOTEQUAL_P; }
 	YY_BREAK
 case 32:
 YY_RULE_SETUP
-#line 197 "jsonpath_scan.l"
+#line 196 "jsonpath_scan.l"
 { return NOTEQUAL_P; }
 	YY_BREAK
 case 33:
 YY_RULE_SETUP
-#line 199 "jsonpath_scan.l"
+#line 198 "jsonpath_scan.l"
 { return GREATEREQUAL_P; }
 	YY_BREAK
 case 34:
 YY_RULE_SETUP
-#line 201 "jsonpath_scan.l"
+#line 200 "jsonpath_scan.l"
 { return GREATER_P; }
 	YY_BREAK
 case 35:
 YY_RULE_SETUP
-#line 203 "jsonpath_scan.l"
+#line 202 "jsonpath_scan.l"
 {
 									addstring(true, yytext + 1, yyleng - 1);
 									addchar(false, '\0');
@@ -2955,7 +2954,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 36:
 YY_RULE_SETUP
-#line 210 "jsonpath_scan.l"
+#line 209 "jsonpath_scan.l"
 {
 									addchar(true, '\0');
 									BEGIN xvq;
@@ -2963,18 +2962,18 @@ YY_RULE_SETUP
 	YY_BREAK
 case 37:
 YY_RULE_SETUP
-#line 215 "jsonpath_scan.l"
+#line 214 "jsonpath_scan.l"
 { return *yytext; }
 	YY_BREAK
 case 38:
 /* rule 38 can match eol */
 YY_RULE_SETUP
-#line 217 "jsonpath_scan.l"
+#line 216 "jsonpath_scan.l"
 { /* ignore */ }
 	YY_BREAK
 case 39:
 YY_RULE_SETUP
-#line 219 "jsonpath_scan.l"
+#line 218 "jsonpath_scan.l"
 {
 									addchar(true, '\0');
 									BEGIN xc;
@@ -2982,7 +2981,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 40:
 YY_RULE_SETUP
-#line 224 "jsonpath_scan.l"
+#line 223 "jsonpath_scan.l"
 {
 									addstring(true, yytext, yyleng);
 									addchar(false, '\0');
@@ -2992,7 +2991,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 41:
 YY_RULE_SETUP
-#line 231 "jsonpath_scan.l"
+#line 230 "jsonpath_scan.l"
 {
 									addstring(true, yytext, yyleng);
 									addchar(false, '\0');
@@ -3002,7 +3001,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 42:
 YY_RULE_SETUP
-#line 238 "jsonpath_scan.l"
+#line 237 "jsonpath_scan.l"
 {
 									addstring(true, yytext, yyleng);
 									addchar(false, '\0');
@@ -3012,7 +3011,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 43:
 YY_RULE_SETUP
-#line 245 "jsonpath_scan.l"
+#line 244 "jsonpath_scan.l"
 {
 									/* throw back the ., and treat as integer */
 									yyless(yyleng - 1);
@@ -3024,12 +3023,12 @@ YY_RULE_SETUP
 	YY_BREAK
 case 44:
 YY_RULE_SETUP
-#line 254 "jsonpath_scan.l"
+#line 253 "jsonpath_scan.l"
 { yyerror(NULL, "invalid floating point number"); }
 	YY_BREAK
 case 45:
 YY_RULE_SETUP
-#line 256 "jsonpath_scan.l"
+#line 255 "jsonpath_scan.l"
 {
 									addchar(true, '\0');
 									BEGIN xq;
@@ -3037,7 +3036,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 46:
 YY_RULE_SETUP
-#line 261 "jsonpath_scan.l"
+#line 260 "jsonpath_scan.l"
 {
 									yyless(0);
 									addchar(true, '\0');
@@ -3046,22 +3045,22 @@ YY_RULE_SETUP
 	YY_BREAK
 case 47:
 YY_RULE_SETUP
-#line 267 "jsonpath_scan.l"
+#line 266 "jsonpath_scan.l"
 {
 									addstring(true, yytext, yyleng);
 									BEGIN xnq;
 								}
 	YY_BREAK
 case YY_STATE_EOF(INITIAL):
-#line 272 "jsonpath_scan.l"
+#line 271 "jsonpath_scan.l"
 { yyterminate(); }
 	YY_BREAK
 case 48:
 YY_RULE_SETUP
-#line 274 "jsonpath_scan.l"
+#line 273 "jsonpath_scan.l"
 YY_FATAL_ERROR( "flex scanner jammed" );
 	YY_BREAK
-#line 3065 "jsonpath_scan.c"
+#line 3064 "jsonpath_scan.c"
 
 	case YY_END_OF_BUFFER:
 		{
@@ -3983,7 +3982,7 @@ static int yy_flex_strlen (const char * s )
 
 #define YYTABLES_NAME "yytables"
 
-#line 274 "jsonpath_scan.l"
+#line 273 "jsonpath_scan.l"
 
 
 /* LCOV_EXCL_STOP */
@@ -4106,7 +4105,6 @@ jsonpath_scanner_init(const char *str, int slen)
 	 * Make a scan buffer with special termination needed by flex.
 	 */
 
-	scanbuflen = slen;
 	scanbuf = palloc(slen + 2);
 	memcpy(scanbuf, str, slen);
 	scanbuf[slen] = scanbuf[slen + 1] = YY_END_OF_BUFFER_CHAR;
